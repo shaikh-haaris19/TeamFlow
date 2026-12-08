@@ -1,4 +1,7 @@
 import { Webhook } from "svix";
+import db from "@/db_config/connectDB";
+import { users } from "@/db_config/schema";
+import { eq } from "drizzle-orm";
 
 export async function POST(req: Request) {
 
@@ -19,20 +22,41 @@ export async function POST(req: Request) {
         // VERIFY THE WEBHOOK
         await webhook.verify(body, headers)
 
-        const { type, data } = await req.json();
+        const { type, data } = JSON.parse(body);
 
         switch (type) {
 
             case "user.created":
-                console.log("User created:", data);
+
+                // INSERT THE NEW USER INTO THE DATABASE
+                await db.insert(users).values({
+                    clerkId: data.id,
+                    firstName: data.first_name,
+                    lastName: data.last_name,
+                    email: data.email_addresses[0].email_address
+                });
+
                 break;
 
             case "user.updated":
-                console.log("User updated:", data);
+
+                // UPDATE THE USER IN THE DATABASE
+                await db.update(users)
+                    .set({
+                        firstName: data.first_name,
+                        lastName: data.last_name,
+                        email: data.email_address[0].emailAddress
+                    })
+                    .where(eq(users.clerkId, data.id));
+
                 break;
 
             case "user.deleted":
-                console.log("User deleted:", data);
+
+                // DELETE THE USER FROM THE DATABASE
+                await db.delete(users)
+                    .where(eq(users.clerkId, data.id));
+
                 break;
 
             default:
