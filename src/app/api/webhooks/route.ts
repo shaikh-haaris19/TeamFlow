@@ -45,7 +45,7 @@ export async function POST(req: Request) {
                     .set({
                         firstName: data.first_name,
                         lastName: data.last_name,
-                        email: data.email_address[0].emailAddress
+                        email: data.email_addresses[0].email_address
                     })
                     .where(eq(users.clerkId, data.id));
 
