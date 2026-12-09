@@ -1,0 +1,30 @@
+import Navbar from "@/components/Navbar";
+import SideBar from "@/components/SideBar";
+
+interface DashboardLayoutProps {
+    children: React.ReactNode;
+}
+
+async function DashboardLayout({ children }: DashboardLayoutProps) {
+
+    return (
+        <div className="min-h-screen">
+
+            <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">
+                <SideBar />
+            </div>
+
+            <div className="lg:pl-66 max-w-screen-2xl mx-auto">
+
+                <Navbar />
+
+                <main className="mx-auto flex min-h-screen max-w-screen-2xl flex-col px-6 py-8">
+                    {children}
+                </main>
+            </div>
+        </div>
+    );
+
+}
+
+export default DashboardLayout;

@@ -7,8 +7,7 @@ export default clerkMiddleware(async (auth, req) => {
 
   // FOR UNAUTHENTICATED USERS, REDIRECT TO SIGN-IN
   if (
-    req.nextUrl.pathname === '/dashboard' && !isAuthenticated ||
-    req.nextUrl.pathname.startsWith('/dashboard/') && !isAuthenticated
+    req.nextUrl.pathname === '/' && !isAuthenticated
   ) {
 
     // Redirect to the sign-in page
