@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import SideBar from "@/components/SideBar";
+import { Toaster } from "@/components/ui/toast";
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
@@ -22,6 +23,8 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
                     {children}
                 </main>
             </div>
+
+            <Toaster />
         </div>
     );
 

@@ -1,6 +1,6 @@
 import { Webhook } from "svix";
 import db from "@/db_config/connectDB";
-import { users } from "@/db_config/schema";
+import { users } from "@/db_config/schema/users";
 import { eq } from "drizzle-orm";
 
 export async function POST(req: Request) {

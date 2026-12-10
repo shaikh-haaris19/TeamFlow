@@ -4,7 +4,7 @@ import fs from 'fs';
 
 export default defineConfig({
   out: './drizzle',
-  schema: './src/db_config/schema.ts',
+  schema: './src/db_config/schema/allSchemas.ts',
   dialect: 'mysql',
   dbCredentials: {
     host: process.env.DB_HOST!,

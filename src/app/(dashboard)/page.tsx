@@ -1,8 +1,9 @@
+import CreateWorkspaceForm from "@/components/CreateWorkspaceForm";
 
 export default function Home() {
   return (
     <div>
-      Hello, World!
+      <CreateWorkspaceForm />
     </div>
   );
 }
