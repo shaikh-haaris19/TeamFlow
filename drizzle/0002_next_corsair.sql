@@ -1,0 +1,1 @@
+ALTER TABLE `workSpaces` ADD `imageUrl` varchar(500);

@@ -1,4 +1,7 @@
 "use client"
+import Image from "next/image"
+import { useRef, useState } from "react"
+
 import { WorkSpaceSchema } from "@/app/Schemas/WorkSpaceSchema"
 
 import { z } from "zod"
@@ -19,14 +22,23 @@ import {
     FieldLabel,
 } from "@/components/ui/field"
 
+import {
+    Avatar,
+    AvatarFallback,
+} from "@/components/ui/avatar"
+
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { Separator } from "./ui/separator"
+import { ImageIcon, Loader } from "lucide-react"
 
 import axios from "axios"
 import { toast } from "@/components/ui/toast"
 
 const CreateWorkspaceForm = () => {
+
+    const inputRef = useRef<HTMLInputElement>(null)
+    const [isUploading, setIsUploading] = useState(false)
 
     const form = useForm<z.infer<typeof WorkSpaceSchema>>({
         resolver: zodResolver(WorkSpaceSchema),
@@ -40,14 +52,26 @@ const CreateWorkspaceForm = () => {
 
         try {
 
-            const { data } = await axios.post("/api/workspaces", formData);
+            const imageUrl = await resolveImageUrl(formData.imageUrl);
+
+            console.log("Form Data:", formData);
+            console.log("Form Data:", imageUrl);
+
+            const { data } = await axios.post("/api/workspaces", {
+                name: formData.name,
+                imageUrl,
+            });
 
             if (data.success) {
-                
+
                 toast.add({
                     type: "success",
                     description: "Workspace has been created.",
                 })
+
+                form.reset();
+
+                // TODO : Redirect to the newly created workspace page 
 
             }
 
@@ -60,8 +84,43 @@ const CreateWorkspaceForm = () => {
                 description: "An error occurred while creating the workspace.",
             })
 
-        } finally {
-            form.reset();
+        }
+
+    }
+
+    // RESOLVE IMAGE URL
+    const resolveImageUrl = async (image: File | string | undefined) => {
+
+        if (image instanceof File) {
+            setIsUploading(true);
+            try {
+                return await uploadImageToCloudinary(image);
+            } finally {
+                setIsUploading(false);
+            }
+
+        }
+
+    }
+
+    // UPLOAD IMAGE TO CLOUDINARY
+    const uploadImageToCloudinary = async (file: File) => {
+
+        const body = new FormData();
+        body.append("workspaceImage", file);
+
+        const { data } = await axios.post("/api/upload", body);
+        return data.imageUrl;
+
+    }
+
+    // HANDLE IMAGE CHANGE
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+
+        const file = e.target.files?.[0];
+
+        if (file) {
+            form.setValue("imageUrl", file);
         }
 
     }
@@ -84,6 +143,7 @@ const CreateWorkspaceForm = () => {
                 <form onSubmit={form.handleSubmit(onSubmit)}>
 
                     <div className="flex flex-col gap-y-4">
+
                         <Controller
                             name="name"
                             control={form.control}
@@ -103,6 +163,68 @@ const CreateWorkspaceForm = () => {
                                 </Field>
                             )}
                         />
+
+                        <Controller
+                            name="imageUrl"
+                            control={form.control}
+                            render={({ field, fieldState }) => (
+                                <Field data-invalid={fieldState.invalid}>
+                                    <FieldLabel htmlFor={field.name} className="text-sm pl-1 font-semibold">
+                                        Workspace Icon
+                                    </FieldLabel>
+
+                                    <div className="flex flex-col gap-y-2">
+                                        <div className="flex items-center gap-x-5">
+
+                                            {/* DISPLAY THE SELECTED IMAGE OR A DEFAULT AVATAR */}
+                                            {field.value ? (
+                                                <div className="size-18 relative rounded-md overflow-hidden">
+                                                    <Image
+                                                        alt="Workspace Icon"
+                                                        fill
+                                                        className="object-cover rounded-md"
+                                                        src={
+                                                            field.value instanceof File
+                                                                ? URL.createObjectURL(field.value)
+                                                                : field.value
+                                                        }
+                                                    />
+                                                </div>
+                                            ) : (
+                                                <Avatar className="size-18">
+                                                    <AvatarFallback>
+                                                        <ImageIcon className="size-9 text-neutral-400" />
+                                                    </AvatarFallback>
+                                                </Avatar>
+                                            )}
+
+                                            <div>
+                                                <p>WorkSpace Icon</p>
+                                                <p>JPG, PNG, JPEG, MAX 1MB</p>
+                                                <input
+                                                    className="hidden"
+                                                    type="file"
+                                                    accept=".jpg, .jpeg, .png"
+                                                    ref={inputRef}
+                                                    onChange={handleImageChange}
+                                                />
+                                                <Button
+                                                    variant="teritary"
+                                                    className="w-fit mt-2"
+                                                    type="button"
+                                                    onClick={() => inputRef.current?.click()}
+                                                    disabled={isUploading}
+                                                >
+                                                    {isUploading ? <Loader className="animate-spin" /> : "Upload Image"}
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {fieldState.invalid && <FieldError className="pl-1" errors={[fieldState.error]} />}
+                                </Field>
+                            )}
+                        />
+
                     </div>
 
                     <Separator className="my-7" />

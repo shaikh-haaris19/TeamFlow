@@ -15,6 +15,13 @@
       "when": 1796900367898,
       "tag": "0001_public_rhodey",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797000733805,
+      "tag": "0002_next_corsair",
+      "breakpoints": true
     }
   ]
 }

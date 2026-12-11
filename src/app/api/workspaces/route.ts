@@ -7,7 +7,7 @@ export async function POST(req: Request) {
     try {
 
         // GET WORKSPACE NAME
-        const { name } = await req.json();
+        const { name, imageUrl } = await req.json();
 
         // GENERATE A UNIQUE WORKSPACE ID
         const workspaceId = randomUUID();
@@ -15,7 +15,8 @@ export async function POST(req: Request) {
         // SAVE THE WORKSPACE TO THE DATABASE
         await db.insert(workSpaces).values({
             workspaceId,
-            name
+            name,
+            imageUrl
         });
 
         return Response.json({ success: true, message: "Workspace created successfully", workspaceId }, { status: 201 });
