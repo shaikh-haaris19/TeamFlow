@@ -1,0 +1,1 @@
+ALTER TABLE `workSpaces` ADD `inviteCode` varchar(32) NOT NULL;

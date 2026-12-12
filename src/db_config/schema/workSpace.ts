@@ -6,5 +6,8 @@ export const workSpaces = mysqlTable("workSpaces", {
 
     name: varchar({ length: 100 }).notNull(),
 
-    imageUrl: varchar({ length: 500 })
+    imageUrl: varchar({ length: 500 }),
+
+    inviteCode: varchar({ length: 32 }).notNull(),
+
 });

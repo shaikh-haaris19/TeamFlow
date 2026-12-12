@@ -22,6 +22,20 @@
       "when": 1797000733805,
       "tag": "0002_next_corsair",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1797065966412,
+      "tag": "0003_lyrical_wendigo",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1797068692334,
+      "tag": "0004_fixed_stellaris",
+      "breakpoints": true
     }
   ]
 }
