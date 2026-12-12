@@ -2,6 +2,9 @@ import { randomUUID } from "crypto";
 import db from "@/db_config/connectDB";
 import { workSpaces } from "@/db_config/schema/workSpace";
 
+
+
+// CREATE WORKSPACE API
 export async function POST(req: Request) {
 
     try {
@@ -25,6 +28,26 @@ export async function POST(req: Request) {
 
         console.error("Error creating workspace:", error);
         return Response.json({ message: "Error creating workspace" }, { status: 500 });
+
+    }
+
+}
+
+
+// GET WORKSPACES API
+export async function GET() {
+
+    try {
+
+        // FETCH ALL WORKSPACES FROM THE DATABASE
+        const workspaces = await db.select().from(workSpaces);
+
+        return Response.json({ success: true, workspaces }, { status: 200 });
+
+    } catch (error) {
+
+        console.error("Error fetching workspaces:", error);
+        return Response.json({ message: "Error fetching workspaces" }, { status: 500 });
 
     }
 

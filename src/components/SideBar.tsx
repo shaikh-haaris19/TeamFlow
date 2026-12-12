@@ -1,7 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
+
 import { Separator } from './ui/separator'
+
 import Navigation from './Navigation'
+import NavigateWorkSpaces from './WorkSpaceSwitcher'
 
 const SideBar = () => {
   return (
@@ -10,6 +13,10 @@ const SideBar = () => {
       <Link href="/">
         <Image src="/LOGO.png" alt="Logo" width={160} height={50} />
       </Link>
+
+      <Separator className="my-4 bg-black" />
+
+      <NavigateWorkSpaces />
 
       <Separator className="my-4 bg-black" />
 
