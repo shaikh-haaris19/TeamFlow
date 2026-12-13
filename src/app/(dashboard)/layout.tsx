@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import SideBar from "@/components/SideBar";
 import { Toaster } from "@/components/ui/toast";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { Suspense } from "react";
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
@@ -14,7 +15,10 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
         <div className="min-h-screen">
             <NuqsAdapter>
 
-                <CreateWorkSpaceModal />
+                {/* DISPLAY THE CreateWorkSpaceModal WITH A FALLBACK */}
+                <Suspense fallback={null}>
+                    <CreateWorkSpaceModal />
+                </Suspense>
 
                 <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">
                     <SideBar />
