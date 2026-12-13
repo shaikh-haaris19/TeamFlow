@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Separator } from './ui/separator'
 
 import Navigation from './Navigation'
-import NavigateWorkSpaces from './WorkSpaceSwitcher'
+import WorkSpaceSwitcher from './WorkSpaceSwitcher'
 
 const SideBar = () => {
   return (
@@ -16,7 +16,7 @@ const SideBar = () => {
 
       <Separator className="my-4 bg-black" />
 
-      <NavigateWorkSpaces />
+      <WorkSpaceSwitcher />
 
       <Separator className="my-4 bg-black" />
 

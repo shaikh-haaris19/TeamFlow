@@ -15,13 +15,28 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
         <div className="min-h-screen">
             <NuqsAdapter>
 
-                {/* DISPLAY THE CreateWorkSpaceModal WITH A FALLBACK */}
+                {/*
+                    WHY SUSPENSE?
+                    WORKSPACESWITCHER AND CREATEWORKSPACEMODAL USE USEQUERYSTATE() FROM NUQS,
+                    WHICH INTERNALLY USES USESEARCHPARAMS() TO ACCESS URL QUERY PARAMETERS.
+
+                    DURING STATIC PRERENDERING (BUILD TIME), THE ACTUAL URL QUERY PARAMETERS
+                    ARE NOT AVAILABLE.
+
+                    SUSPENSE ALLOWS NEXT.JS TO PRERENDER THE REST OF THE PAGE WHILE USING
+                    THE FALLBACK FOR THE AFFECTED COMPONENTS.
+
+                    WHEN THE USER VISITS THE PAGE, THE AFFECTED COMPONENTS ARE RENDERED
+                    IN THE BROWSER USING THE ACTUAL URL QUERY PARAMETERS.
+                */}
                 <Suspense fallback={null}>
                     <CreateWorkSpaceModal />
                 </Suspense>
 
                 <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">
-                    <SideBar />
+                    <Suspense fallback={null}>
+                        <SideBar />
+                    </Suspense>
                 </div>
 
                 <div className="lg:pl-66 max-w-screen-2xl mx-auto">
