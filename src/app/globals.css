@@ -128,3 +128,13 @@
     @apply font-sans;
   }
 }
+
+/* HIDE SCROLLBAR BUT KEEP SCROLLING FUNCTIONALITY */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* Edge */
+  scrollbar-width: none;    /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

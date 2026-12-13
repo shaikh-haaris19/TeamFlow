@@ -1,6 +1,8 @@
+import CreateWorkSpaceModal from "@/components/CreateWorkSpaceModal";
 import Navbar from "@/components/Navbar";
 import SideBar from "@/components/SideBar";
 import { Toaster } from "@/components/ui/toast";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
@@ -10,21 +12,25 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
 
     return (
         <div className="min-h-screen">
+            <NuqsAdapter>
 
-            <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">
-                <SideBar />
-            </div>
+                <CreateWorkSpaceModal />
 
-            <div className="lg:pl-66 max-w-screen-2xl mx-auto">
+                <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">
+                    <SideBar />
+                </div>
 
-                <Navbar />
+                <div className="lg:pl-66 max-w-screen-2xl mx-auto">
 
-                <main className="mx-auto flex min-h-screen max-w-screen-2xl flex-col px-6 py-8">
-                    {children}
-                </main>
-            </div>
+                    <Navbar />
 
-            <Toaster />
+                    <main className="mx-auto flex min-h-screen max-w-screen-2xl flex-col px-6 py-8">
+                        {children}
+                    </main>
+                </div>
+
+                <Toaster />
+            </NuqsAdapter>
         </div>
     );
 

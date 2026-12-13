@@ -1,6 +1,7 @@
 "use client"
 import Image from "next/image"
 import { useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 
 import { WorkSpaceSchema } from "@/app/Schemas/WorkSpaceSchema"
 
@@ -35,7 +36,13 @@ import { ImageIcon, Loader } from "lucide-react"
 import axios from "axios"
 import { toast } from "@/components/ui/toast"
 
-const CreateWorkspaceForm = () => {
+interface CreateWorkspaceFormProps {
+    onCancel: () => void;
+}
+
+const CreateWorkspaceForm = ({ onCancel }: CreateWorkspaceFormProps) => {
+
+    const router = useRouter()
 
     const inputRef = useRef<HTMLInputElement>(null)
     const [isUploading, setIsUploading] = useState(false)
@@ -54,9 +61,6 @@ const CreateWorkspaceForm = () => {
 
             const imageUrl = await resolveImageUrl(formData.imageUrl);
 
-            console.log("Form Data:", formData);
-            console.log("Form Data:", imageUrl);
-
             const { data } = await axios.post("/api/workspaces", {
                 name: formData.name,
                 imageUrl,
@@ -66,12 +70,13 @@ const CreateWorkspaceForm = () => {
 
                 toast.add({
                     type: "success",
-                    description: "Workspace has been created.",
+                    description: data.message || "Workspace created successfully.",
                 })
 
                 form.reset();
 
-                // TODO : Redirect to the newly created workspace page 
+                // REDIRECT TO THE NEWLY CREATED WORKSPACE PAGE
+                router.push(`/workspaces/${data.workspaceId}`);
 
             }
 
@@ -230,7 +235,7 @@ const CreateWorkspaceForm = () => {
                     <Separator className="my-7" />
 
                     <div className="flex items-center justify-between gap-2">
-                        <Button variant="destructive">
+                        <Button onClick={() => onCancel()} variant="destructive">
                             Cancel
                         </Button>
                         <Button variant="primary" type="submit">

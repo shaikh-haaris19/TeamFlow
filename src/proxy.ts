@@ -27,7 +27,7 @@ export default clerkMiddleware(async (auth, req) => {
   ) {
     // Redirect to the dashboard
     return NextResponse.redirect(
-      new URL('/dashboard', req.url)
+      new URL('/', req.url)
     );
   }
 
