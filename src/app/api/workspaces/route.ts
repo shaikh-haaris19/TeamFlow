@@ -77,8 +77,6 @@ export async function GET() {
             .where(eq(workSpacesMembers.userId, currentUserId))
             .orderBy(desc(workSpacesMembers.joinedAt));
 
-            console.log("Fetched Workspaces:", userAssociatedWorkspaces);
-
         return Response.json({ success: true, workspaces: userAssociatedWorkspaces }, { status: 200 });
 
     } catch (error) {

@@ -82,7 +82,7 @@ const NavigateWorkSpaces = () => {
                 </div>
 
                 {/* ON SELECT ITEM CHANGE IT PASSES THE VALUE TO SELECT WHICH IS PASSED TO onWorkSpaceSelect() */}
-                <Select onValueChange={onWorkSpaceSelect}>
+                <Select onValueChange={(value) => onWorkSpaceSelect(value as string)}>
 
                     <SelectTrigger className="w-full bg-neutral-200 font-medium p-1">
                         <SelectValue placeholder="No Workspace Selected">
