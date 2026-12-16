@@ -35,9 +35,10 @@ import { ImageIcon, Loader } from "lucide-react"
 
 import axios from "axios"
 import { toast } from "@/components/ui/toast"
+import { cn } from "@/lib/utils"
 
 interface CreateWorkspaceFormProps {
-    onCancel: () => void;
+    onCancel?: () => void;
 }
 
 const CreateWorkspaceForm = ({ onCancel }: CreateWorkspaceFormProps) => {
@@ -235,7 +236,7 @@ const CreateWorkspaceForm = ({ onCancel }: CreateWorkspaceFormProps) => {
                     <Separator className="my-7" />
 
                     <div className="flex items-center justify-between gap-2">
-                        <Button onClick={() => onCancel()} variant="destructive">
+                        <Button onClick={onCancel} className={cn(!onCancel && "invisible")} variant="destructive">
                             Cancel
                         </Button>
                         <Button variant="primary" type="submit">

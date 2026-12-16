@@ -1,11 +1,12 @@
-import { auth } from "@clerk/nextjs/server";    
+import { auth } from "@clerk/nextjs/server";   
+import { redirect } from "next/navigation"; 
 
 export const getClerkId = async () => {
   
     const { userId } = await auth();
 
     if(!userId) {
-        throw new Error("User is not authenticated");
+        redirect("/sign-in");
     }
 
     return userId;

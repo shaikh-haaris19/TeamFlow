@@ -1,6 +1,9 @@
-import React from 'react'
+import { getClerkId } from "@/lib/auth";
 
-const WorkSpace = () => {
+const WorkSpace = async () => {
+
+  const userId = await getClerkId();
+
   return (
     <div>
       <h1>WorkSpace</h1>
