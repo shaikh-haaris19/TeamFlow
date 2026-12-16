@@ -25,7 +25,7 @@ export default function RootLayout({ children }: CreateWorkspacesProps) {
                             },
                         }}
                     />
-                    
+
                 </nav>
 
                 <div className="flex flex-col items-center justify-center py-4">

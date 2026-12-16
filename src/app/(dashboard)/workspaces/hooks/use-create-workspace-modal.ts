@@ -7,9 +7,6 @@ export const useCreateWorkspaceModal = () => {
 
     // WHEN MODAL CLOSED -> setOpen(false) -> QUERY UPDATE (/?create-workspace=false) -> QUERY IS REMOVED AS ON DEFAULT VALUE IS FALSE (clearOnDefault: true) -> MODAL CLOSED
 
-    console.log(parseAsBoolean);
-    console.log(typeof parseAsBoolean.withDefault);
-
     const [isOpen, setIsOpen] = useQueryState(
         "create-workspace",
         parseAsBoolean.withDefault(false).withOptions({

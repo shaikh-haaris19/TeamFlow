@@ -1,4 +1,5 @@
 import db from "@/db_config/connectDB";
+import { NextRequest } from "next/server";
 
 import { workSpacesMembers } from "@/db_config/schema/workSpaceMember";
 import { workSpaces } from "@/db_config/schema/workSpace";
@@ -9,6 +10,7 @@ import { eq, desc } from "drizzle-orm";
 
 import { randomUUID } from "crypto";
 import genInviteCode from "@/lib/genInviteCode";
+import GetRole from "@/lib/getRole";
 
 
 // CREATE WORKSPACE API
@@ -83,6 +85,57 @@ export async function GET() {
 
         console.error("Error fetching workspaces:", error);
         return Response.json({ message: "Error fetching workspaces" }, { status: 500 });
+
+    }
+
+}
+
+
+
+// UPDATE WORKSPACES API
+export async function PATCH(req: NextRequest) {
+
+    try {
+
+        // GETS THE USER ID OF THE CURRENTLY LOGGED-IN USER
+        const userId: string = await getClerkId();
+
+        // GETS THE WORKSPACE ID FROM THE QUERY PARAMS
+        const workspaceId: string | null = req.nextUrl.searchParams.get('workspaceId');
+
+        if (!workspaceId) {
+            return Response.json(
+                { message: "Workspace ID is required" },
+                { status: 400 }
+            );
+        }
+
+
+        // GET THE ROLE OF THE CURRENT USER IN THE SPECIFIED WORKSPACE
+        const userRoleInWorkspace = await GetRole({ workspaceId, userId });
+
+        // CHECK IF THE USER IS AN ADMIN IN THE SPECIFIED WORKSPACE
+        if (!userRoleInWorkspace || userRoleInWorkspace.role !== "ADMIN") {
+            return Response.json({ message: "Unauthorized" }, { status: 403 });
+        }
+
+        // GET THE UPDATED DATA FROM THE REQUEST BODY
+        const { name, imageUrl } = await req.json();
+
+        // UPDATE THE WORKSPACE DETAILS IN THE DATABASE
+        await db.update(workSpaces)
+            .set({
+                name,
+                imageUrl
+            })
+            .where(eq(workSpaces.workspaceId, workspaceId));
+
+        return Response.json({ success: true, message: "Workspace updated successfully", workspaceId }, { status: 200 });
+
+    } catch (error) {
+
+        console.error("Error updating workspace:", error);
+        return Response.json({ message: "Error updating workspace" }, { status: 500 });
 
     }
 

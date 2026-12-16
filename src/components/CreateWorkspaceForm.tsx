@@ -3,7 +3,7 @@ import Image from "next/image"
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 
-import { WorkSpaceSchema } from "@/app/Schemas/WorkSpaceSchema"
+import { CreateWorkspaceSchema } from "@/app/Schemas/WorkSpaceSchema"
 
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -28,14 +28,14 @@ import {
     AvatarFallback,
 } from "@/components/ui/avatar"
 
+import { cn } from "@/lib/utils"
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { Separator } from "./ui/separator"
 import { ImageIcon, Loader } from "lucide-react"
+import { toast } from "@/components/ui/toast"
 
 import axios from "axios"
-import { toast } from "@/components/ui/toast"
-import { cn } from "@/lib/utils"
 
 interface CreateWorkspaceFormProps {
     onCancel?: () => void;
@@ -48,15 +48,15 @@ const CreateWorkspaceForm = ({ onCancel }: CreateWorkspaceFormProps) => {
     const inputRef = useRef<HTMLInputElement>(null)
     const [isUploading, setIsUploading] = useState(false)
 
-    const form = useForm<z.infer<typeof WorkSpaceSchema>>({
-        resolver: zodResolver(WorkSpaceSchema),
+    const form = useForm<z.infer<typeof CreateWorkspaceSchema>>({
+        resolver: zodResolver(CreateWorkspaceSchema),
         defaultValues: {
             name: "",
         },
     })
 
     // HANDLE FORM SUBMISSION
-    const onSubmit = async (formData: z.infer<typeof WorkSpaceSchema>) => {
+    const onSubmit = async (formData: z.infer<typeof CreateWorkspaceSchema>) => {
 
         try {
 
@@ -214,15 +214,36 @@ const CreateWorkspaceForm = ({ onCancel }: CreateWorkspaceFormProps) => {
                                                     ref={inputRef}
                                                     onChange={handleImageChange}
                                                 />
-                                                <Button
-                                                    variant="teritary"
-                                                    className="w-fit mt-2"
-                                                    type="button"
-                                                    onClick={() => inputRef.current?.click()}
-                                                    disabled={isUploading}
-                                                >
-                                                    {isUploading ? <Loader className="animate-spin" /> : "Upload Image"}
-                                                </Button>
+                                                {
+                                                    field.value ? (
+                                                        <Button
+                                                            variant="destructive"
+                                                            className="w-fit mt-2"
+                                                            type="button"
+                                                            onClick={() => {
+                                                                field.onChange(null);
+
+                                                                if (inputRef.current) {
+                                                                    inputRef.current.value = "";
+                                                                }
+
+                                                            }}
+                                                            disabled={isUploading}
+                                                        >
+                                                            {isUploading ? <Loader className="animate-spin" /> : "Remove Image"}
+                                                        </Button>
+                                                    ) : (
+                                                        <Button
+                                                            variant="teritary"
+                                                            className="w-fit mt-2"
+                                                            type="button"
+                                                            onClick={() => inputRef.current?.click()}
+                                                            disabled={isUploading}
+                                                        >
+                                                            {isUploading ? <Loader className="animate-spin" /> : "Upload Image"}
+                                                        </Button>
+                                                    )
+                                                }
                                             </div>
                                         </div>
                                     </div>

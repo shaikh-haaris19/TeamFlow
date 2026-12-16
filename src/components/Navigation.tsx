@@ -1,7 +1,11 @@
+"use client"
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+import useWorkSpaceId from '@/app/(dashboard)/workspaces/hooks/use-workspace-id'
+
 import { cn } from '../lib/utils'
 import { SettingsIcon, UsersIcon } from 'lucide-react'
-import Link from 'next/link'
-import React from 'react'
 import { GoCheckCircle, GoCheckCircleFill, GoHome, GoHomeFill } from 'react-icons/go'
 
 
@@ -9,7 +13,7 @@ import { GoCheckCircle, GoCheckCircleFill, GoHome, GoHomeFill } from 'react-icon
 const NavigationRoutes = [
     {
         label: 'Home',
-        href: '/',
+        href: '',
         icon: GoHome,
         activeIcon: GoHomeFill,
     },
@@ -35,17 +39,21 @@ const NavigationRoutes = [
 
 const Navigation = () => {
 
+    const workspaceId = useWorkSpaceId();
+    const currentPath = usePathname();
+
     return (
         <ul className="flex flex-col gap-2">
 
             {
                 NavigationRoutes.map((route) => {
 
-                    const isActive = false;
+                    const fullHref = `/workspaces/${workspaceId}${route.href}`;
+                    const isActive = currentPath === fullHref;
                     const Icon = isActive ? route.activeIcon : route.icon
 
                     return (
-                        <Link key={route.label} href={route.href}>
+                        <Link key={route.label} href={fullHref}>
 
                             {/* cn() : JOINS CLASSNAME WITH CONDITIONAL CLASSES AND AVOID DUPLICATE CLASSES */}
                             <div className={cn("flex items-center gap-2.5 p-2.5 rounded-md font-medium hover:text-primary transition text-neutral-500", isActive && "bg-white shadow-sm hover:opacity-100 text-primary")}>

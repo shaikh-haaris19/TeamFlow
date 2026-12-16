@@ -1,7 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useParams } from 'next/navigation'
 
 import { Loader } from 'lucide-react'
 import { RiAddCircleFill } from 'react-icons/ri'
@@ -15,7 +14,9 @@ import {
 } from "@/components/ui/select"
 
 import WorkSpaceAvatar from './WorkSpaceAvatar'
+
 import { useCreateWorkspaceModal } from '@/app/(dashboard)/workspaces/hooks/use-create-workspace-modal'
+import useWorkSpaceId from '@/app/(dashboard)/workspaces/hooks/use-workspace-id'
 
 import axios from 'axios'
 
@@ -30,7 +31,7 @@ const NavigateWorkSpaces = () => {
 
     const router = useRouter()
 
-    const { workspaceId }: { workspaceId: string } = useParams()
+    const workspaceId = useWorkSpaceId();
 
     const [workSpaces, setWorkSpaces] = useState<Workspace[]>([])
     const [loading, setLoading] = useState(true)
