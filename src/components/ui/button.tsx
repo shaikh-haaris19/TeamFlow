@@ -53,4 +53,7 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+// BUTTON VARIANTS TYPE
+type ButtonVariant = VariantProps<typeof buttonVariants>["variant"];
+
+export { Button, buttonVariants, type ButtonVariant }

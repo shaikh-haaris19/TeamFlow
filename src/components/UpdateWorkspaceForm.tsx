@@ -2,6 +2,7 @@
 import Image from "next/image"
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
+import { UseConfirm } from "@/hooks/use-confirm"
 
 import { UpdateWorkspaceSchema } from "@/app/Schemas/WorkSpaceSchema"
 
@@ -52,6 +53,13 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
 
     const inputRef = useRef<HTMLInputElement>(null)
     const [isUploading, setIsUploading] = useState(false)
+    const [isDeleting, setIsDeleting] = useState(false)
+
+    const [confirm, ConfirmationDialog] = UseConfirm(
+        "Delete Workspace",
+        "Are you sure you want to delete this workspace? This action cannot be undone.",
+        "destructive"
+    )
 
     const form = useForm<z.infer<typeof UpdateWorkspaceSchema>>({
         resolver: zodResolver(UpdateWorkspaceSchema),
@@ -137,152 +145,219 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
 
     }
 
+    const handleDeleteWorkspace = async () => {
+
+        setIsDeleting(true);
+
+        const confirmed = await confirm();
+
+        if (!confirmed) {
+            setIsDeleting(false);
+            return;
+        }
+
+        try {
+
+            const { data } = await axios.delete(`/api/workspaces/${initialValues.workspaceId}`);
+
+            if (data.success) {
+
+                toast.add({
+                    type: "success",
+                    description: data.message || "Workspace deleted successfully.",
+                })
+
+                // REDIRECT TO THE DASHBOARD PAGE AFTER DELETION
+                router.push("/");
+
+            }
+
+        } catch (error) {
+
+            console.error("Error deleting workspace:", error);
+            toast.add({
+                type: "error",
+                description: "An error occurred while deleting the workspace.",
+            })
+
+        } finally {
+            setIsDeleting(false);
+        }
+
+    }
+
     return (
-        <Card className="w-full h-full border-none shadow-none">
 
-            <div className="flex items-center justify-start mx-2 space-y-0">
-                <Button size="sm" variant="ghost"
-                    onClick={
-                        onCancel ? onCancel : () => router.push(`/workspaces/${initialValues.workspaceId}`)
-                    }>
-                    &larr; Back
-                </Button>
-            </div>
-            <CardHeader className="flex flex-col items-center gap-x-4 p-7 space-y-0">
-                <CardTitle className="text-xl font-semibold">Update Workspace</CardTitle>
-                <CardDescription className="text-sm text-muted-foreground">
-                    Update your workspace details.
-                </CardDescription>
-            </CardHeader>
+        <div className="flex flex-col gap-y-4">
 
-            <div className="px-7">
-                <Separator />
-            </div>
+            <ConfirmationDialog />
 
-            <CardContent className="p-7">
-                <form onSubmit={form.handleSubmit(onSubmit)}>
+            {/* EDIT WORKSPACE FORM TO UPDATE EXISTING WORKSPACE PROFILE-IMAGE & NAME */}
+            <Card className="w-full h-full border-none shadow-none">
 
-                    <div className="flex flex-col gap-y-4">
+                <div className="flex items-center justify-start mx-2 space-y-0">
+                    <Button size="sm" variant="ghost"
+                        onClick={
+                            onCancel ? onCancel : () => router.push(`/workspaces/${initialValues.workspaceId}`)
+                        }>
+                        &larr; Back
+                    </Button>
+                </div>
+                <CardHeader className="flex flex-col items-center gap-x-4 p-7 space-y-0">
+                    <CardTitle className="text-xl font-semibold">Update Workspace</CardTitle>
+                    <CardDescription className="text-sm text-muted-foreground">
+                        Update your workspace details.
+                    </CardDescription>
+                </CardHeader>
 
-                        <Controller
-                            name="name"
-                            control={form.control}
-                            render={({ field, fieldState }) => (
-                                <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel htmlFor={field.name} className="text-sm pl-1 font-semibold">
-                                        Workspace Name
-                                    </FieldLabel>
-                                    <Input
-                                        {...field}
-                                        id={field.name}
-                                        aria-invalid={fieldState.invalid}
-                                        placeholder="My Workspace"
-                                        autoComplete="off"
-                                    />
-                                    {fieldState.invalid && <FieldError className="pl-1" errors={[fieldState.error]} />}
-                                </Field>
-                            )}
-                        />
+                <div className="px-7">
+                    <Separator />
+                </div>
 
-                        <Controller
-                            name="imageUrl"
-                            control={form.control}
-                            render={({ field, fieldState }) => (
-                                <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel htmlFor={field.name} className="text-sm pl-1 font-semibold">
-                                        Workspace Icon
-                                    </FieldLabel>
+                <CardContent className="p-7">
+                    <form onSubmit={form.handleSubmit(onSubmit)}>
 
-                                    <div className="flex flex-col gap-y-2">
-                                        <div className="flex items-center gap-x-5">
+                        <div className="flex flex-col gap-y-4">
 
-                                            {/* DISPLAY THE SELECTED IMAGE OR A DEFAULT AVATAR */}
-                                            {field.value ? (
-                                                <div className="size-18 relative rounded-md overflow-hidden">
-                                                    <Image
-                                                        alt="Workspace Icon"
-                                                        fill
-                                                        className="object-cover rounded-md"
-                                                        src={
-                                                            field.value instanceof File
-                                                                ? URL.createObjectURL(field.value)
-                                                                : field.value
-                                                        }
+                            <Controller
+                                name="name"
+                                control={form.control}
+                                render={({ field, fieldState }) => (
+                                    <Field data-invalid={fieldState.invalid}>
+                                        <FieldLabel htmlFor={field.name} className="text-sm pl-1 font-semibold">
+                                            Workspace Name
+                                        </FieldLabel>
+                                        <Input
+                                            {...field}
+                                            id={field.name}
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder="My Workspace"
+                                            autoComplete="off"
+                                        />
+                                        {fieldState.invalid && <FieldError className="pl-1" errors={[fieldState.error]} />}
+                                    </Field>
+                                )}
+                            />
+
+                            <Controller
+                                name="imageUrl"
+                                control={form.control}
+                                render={({ field, fieldState }) => (
+                                    <Field data-invalid={fieldState.invalid}>
+                                        <FieldLabel htmlFor={field.name} className="text-sm pl-1 font-semibold">
+                                            Workspace Icon
+                                        </FieldLabel>
+
+                                        <div className="flex flex-col gap-y-2">
+                                            <div className="flex items-center gap-x-5">
+
+                                                {/* DISPLAY THE SELECTED IMAGE OR A DEFAULT AVATAR */}
+                                                {field.value ? (
+                                                    <div className="size-18 relative rounded-md overflow-hidden">
+                                                        <Image
+                                                            alt="Workspace Icon"
+                                                            fill
+                                                            className="object-cover rounded-md"
+                                                            src={
+                                                                field.value instanceof File
+                                                                    ? URL.createObjectURL(field.value)
+                                                                    : field.value
+                                                            }
+                                                        />
+                                                    </div>
+                                                ) : (
+                                                    <Avatar className="size-18">
+                                                        <AvatarFallback>
+                                                            <ImageIcon className="size-9 text-neutral-400" />
+                                                        </AvatarFallback>
+                                                    </Avatar>
+                                                )}
+
+                                                <div>
+                                                    <p>WorkSpace Icon</p>
+                                                    <p>JPG, PNG, JPEG, MAX 1MB</p>
+                                                    <input
+                                                        className="hidden"
+                                                        type="file"
+                                                        accept=".jpg, .jpeg, .png"
+                                                        ref={inputRef}
+                                                        onChange={handleImageChange}
                                                     />
+                                                    {
+                                                        field.value ? (
+                                                            <Button
+                                                                variant="destructive"
+                                                                className="w-fit mt-2"
+                                                                type="button"
+                                                                onClick={() => {
+                                                                    field.onChange(null);
+
+                                                                    if (inputRef.current) {
+                                                                        inputRef.current.value = "";
+                                                                    }
+
+                                                                }}
+                                                                disabled={isUploading}
+                                                            >
+                                                                {isUploading ? <Loader className="animate-spin" /> : "Remove Image"}
+                                                            </Button>
+                                                        ) : (
+                                                            <Button
+                                                                variant="teritary"
+                                                                className="w-fit mt-2"
+                                                                type="button"
+                                                                onClick={() => inputRef.current?.click()}
+                                                                disabled={isUploading}
+                                                            >
+                                                                {isUploading ? <Loader className="animate-spin" /> : "Upload Image"}
+                                                            </Button>
+                                                        )
+                                                    }
                                                 </div>
-                                            ) : (
-                                                <Avatar className="size-18">
-                                                    <AvatarFallback>
-                                                        <ImageIcon className="size-9 text-neutral-400" />
-                                                    </AvatarFallback>
-                                                </Avatar>
-                                            )}
-
-                                            <div>
-                                                <p>WorkSpace Icon</p>
-                                                <p>JPG, PNG, JPEG, MAX 1MB</p>
-                                                <input
-                                                    className="hidden"
-                                                    type="file"
-                                                    accept=".jpg, .jpeg, .png"
-                                                    ref={inputRef}
-                                                    onChange={handleImageChange}
-                                                />
-                                                {
-                                                    field.value ? (
-                                                        <Button
-                                                            variant="destructive"
-                                                            className="w-fit mt-2"
-                                                            type="button"
-                                                            onClick={() => {
-                                                                field.onChange(null);
-
-                                                                if (inputRef.current) {
-                                                                    inputRef.current.value = "";
-                                                                }
-
-                                                            }}
-                                                            disabled={isUploading}
-                                                        >
-                                                            {isUploading ? <Loader className="animate-spin" /> : "Remove Image"}
-                                                        </Button>
-                                                    ) : (
-                                                        <Button
-                                                            variant="teritary"
-                                                            className="w-fit mt-2"
-                                                            type="button"
-                                                            onClick={() => inputRef.current?.click()}
-                                                            disabled={isUploading}
-                                                        >
-                                                            {isUploading ? <Loader className="animate-spin" /> : "Upload Image"}
-                                                        </Button>
-                                                    )
-                                                }
                                             </div>
                                         </div>
-                                    </div>
-                                    {fieldState.invalid && <FieldError className="pl-1" errors={[fieldState.error]} />}
-                                </Field>
-                            )}
-                        />
+                                        {fieldState.invalid && <FieldError className="pl-1" errors={[fieldState.error]} />}
+                                    </Field>
+                                )}
+                            />
 
+                        </div>
+
+                        <Separator className="my-7" />
+
+                        <div className="flex items-center justify-between gap-2">
+                            <Button onClick={onCancel} className={cn(!onCancel && "invisible")} variant="destructive">
+                                Cancel
+                            </Button>
+                            <Button variant="primary" type="submit">
+                                Save Changes
+                            </Button>
+                        </div>
+
+                    </form>
+                </CardContent>
+
+            </Card>
+
+            <Card className="w-full h-full border-none shadow-none">
+
+                <CardContent className="p-7">
+
+                    <div className="flex flex-col">
+                        <h3 className="font-bold">Danger Zone</h3>
+                        <p className="text-sm text-muted-foreground">
+                            Deleting A WorkSpace Is Irreversible. All Data Associated With This WorkSpace Will Be Permanently Deleted.
+                        </p>
+                        <Button className="mt-6 w-fit ml-auto" type="button" variant="destructive" disabled={isDeleting} onClick={() => handleDeleteWorkspace()}>
+                            Delete Workspace
+                        </Button>
                     </div>
 
-                    <Separator className="my-7" />
+                </CardContent>
 
-                    <div className="flex items-center justify-between gap-2">
-                        <Button onClick={onCancel} className={cn(!onCancel && "invisible")} variant="destructive">
-                            Cancel
-                        </Button>
-                        <Button variant="primary" type="submit">
-                            Save Changes
-                        </Button>
-                    </div>
+            </Card>
 
-                </form>
-            </CardContent>
-
-        </Card>
+        </div>
     )
 }
 
