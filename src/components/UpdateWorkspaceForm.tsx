@@ -1,6 +1,6 @@
 "use client"
 import Image from "next/image"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { UseConfirm } from "@/hooks/use-confirm"
 
@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { Separator } from "./ui/separator"
-import { ImageIcon, Loader } from "lucide-react"
+import { CopyIcon, ImageIcon, Loader } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 
 import axios from "axios"
@@ -44,6 +44,7 @@ interface UpdateWorkSpaceFormProps {
         workspaceId: string;
         name: string;
         imageUrl?: string;
+        inviteCode: string;
     };
 }
 
@@ -52,12 +53,23 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
     const router = useRouter()
 
     const inputRef = useRef<HTMLInputElement>(null)
-    const [isUploading, setIsUploading] = useState(false)
-    const [isDeleting, setIsDeleting] = useState(false)
+    const [isUploading, setIsUploading] = useState<boolean>(false)
+    const [isDeleting, setIsDeleting] = useState<boolean>(false)
+    const [isResettingInviteCode, setIsResettingInviteCode] = useState<boolean>(false)
+    const [fullInviteLink, setFullInviteLink] = useState<string>('')
 
-    const [confirm, ConfirmationDialog] = UseConfirm(
+
+    // [funcWithPromise, Dialog] = UseConfirm(title, message, variant)
+    const [confirmDelete, DeleteDialog] = UseConfirm(
         "Delete Workspace",
         "Are you sure you want to delete this workspace? This action cannot be undone.",
+        "destructive"
+    )
+
+    // [funcWithPromise, Dialog] = UseConfirm(title, message, variant)
+    const [confirmReset, ResetDialog] = UseConfirm(
+        "Reset Invite Code",
+        "Resetting the invite code will invalidate the current code and generate a new one. Are you sure you want to proceed?",
         "destructive"
     )
 
@@ -145,11 +157,12 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
 
     }
 
+    // HANDLE DELETE WORKSPACE
     const handleDeleteWorkspace = async () => {
 
         setIsDeleting(true);
 
-        const confirmed = await confirm();
+        const confirmed = await confirmDelete();
 
         if (!confirmed) {
             setIsDeleting(false);
@@ -186,11 +199,76 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
 
     }
 
+    // HANDLE RESET INVITE CODE
+    const handleResetInviteCode = async () => {
+
+        setIsResettingInviteCode(true);
+
+        const confirmed = await confirmReset();
+
+        if (!confirmed) {
+            setIsResettingInviteCode(false);
+            return;
+        }
+
+        try {
+
+            const { data } = await axios.post(`/api/workspaces/${initialValues.workspaceId}/reset-invite-code`);
+
+            if (data.success) {
+
+                setFullInviteLink(`${window.location.origin}/workspaces/${initialValues.workspaceId}/join/${data.newInviteCode}`);
+
+                toast.add({
+                    type: "success",
+                    description: data.message || "Workspace invite code reset successfully.",
+                })
+
+            }
+
+        } catch (error) {
+
+            console.error("Error resetting invite code:", error);
+            toast.add({
+                type: "error",
+                description: "An error occurred while resetting the invite code.",
+            })
+
+        } finally {
+            setIsResettingInviteCode(false);
+        }
+
+    }
+
+    // HANDLE COPY INVITE LINK
+    const handleCopyInviteLink = () => {
+
+        navigator.clipboard.writeText(fullInviteLink);
+        toast.add({
+            type: "success",
+            description: "Invite link copied to clipboard.",
+        })
+
+    }
+
+    useEffect(() => {
+
+        // SET THE FULL INVITE LINK WHEN THE COMPONENT MOUNTS
+        const inviteLink = `${window.location.origin}/workspaces/${initialValues.workspaceId}/join/${initialValues.inviteCode}`;
+        setFullInviteLink(inviteLink);
+
+    }, []);
+
     return (
 
         <div className="flex flex-col gap-y-4">
 
-            <ConfirmationDialog />
+
+            {/* CONFIRMATION DIALOGS */}
+            <DeleteDialog />
+            <ResetDialog />
+
+
 
             {/* EDIT WORKSPACE FORM TO UPDATE EXISTING WORKSPACE PROFILE-IMAGE & NAME */}
             <Card className="w-full h-full border-none shadow-none">
@@ -339,6 +417,49 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
 
             </Card>
 
+
+
+            {/* RESET INVITE CODE */}
+            <Card className="w-full h-full border-none shadow-none">
+
+                <CardContent className="p-7">
+
+                    <div className="flex flex-col">
+                        <h3 className="font-bold">Reset Invite Code</h3>
+                        <p className="text-sm text-muted-foreground">
+                            Use Invite Link To Add New Members To Your Workspace.
+                        </p>
+
+                        <div className="mt-4">
+                            <div className="flex items-center gap-x-2">
+                                <Input
+                                    value={fullInviteLink}
+                                    className="text-muted-foreground"
+                                    readOnly
+                                />
+                                <Button variant="primary" onClick={handleCopyInviteLink} className="ml-2">
+                                    <CopyIcon />
+                                </Button>
+                            </div>
+                        </div>
+
+                        <div className="py-8">
+                            <Separator />
+                        </div>
+
+                        <Button className="mt-6 w-fit ml-auto" type="button" variant="teritary"
+                            disabled={isResettingInviteCode} onClick={() => handleResetInviteCode()}>
+                            Reset Invite Code
+                        </Button>
+                    </div>
+
+                </CardContent>
+
+            </Card>
+
+
+
+            {/* DELETE WORKSPACE */}
             <Card className="w-full h-full border-none shadow-none">
 
                 <CardContent className="p-7">
@@ -348,6 +469,11 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
                         <p className="text-sm text-muted-foreground">
                             Deleting A WorkSpace Is Irreversible. All Data Associated With This WorkSpace Will Be Permanently Deleted.
                         </p>
+
+                        <div className="py-8">
+                            <Separator />
+                        </div>
+
                         <Button className="mt-6 w-fit ml-auto" type="button" variant="destructive" disabled={isDeleting} onClick={() => handleDeleteWorkspace()}>
                             Delete Workspace
                         </Button>
@@ -356,6 +482,7 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
                 </CardContent>
 
             </Card>
+
 
         </div>
     )

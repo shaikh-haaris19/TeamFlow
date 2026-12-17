@@ -1,7 +1,6 @@
 import CreateWorkSpaceModal from "@/components/CreateWorkSpaceModal";
 import Navbar from "@/components/Navbar";
 import SideBar from "@/components/SideBar";
-import { Toaster } from "@/components/ui/toast";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";
 
@@ -48,7 +47,6 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
                     </main>
                 </div>
 
-                <Toaster />
             </NuqsAdapter>
         </div>
     );

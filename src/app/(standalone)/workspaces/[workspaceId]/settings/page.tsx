@@ -35,6 +35,7 @@ const WorkSpaceIdSettingsPage = async ({ params }: WorkSpaceIdSettingsPageProps)
           workspaceId,
           name: workspace.name,
           imageUrl: workspace.imageUrl || undefined,
+          inviteCode: workspace.inviteCode,
         }}
 
       />
