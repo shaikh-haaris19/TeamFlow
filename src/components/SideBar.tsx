@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Separator } from './ui/separator'
 
 import Navigation from './Navigation'
-import WorkSpaceSwitcher from './WorkSpaceSwitcher'
+import WorkSpaceSwitcher from './workspace/WorkSpaceSwitcher'
 
 const SideBar = () => {
   return (

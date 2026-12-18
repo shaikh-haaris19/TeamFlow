@@ -29,9 +29,9 @@ import {
 } from "@/components/ui/avatar"
 
 import { cn } from "@/lib/utils"
-import { Button } from "./ui/button"
-import { Input } from "./ui/input"
-import { Separator } from "./ui/separator"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Separator } from "@/components/ui/separator"
 import { ImageIcon, Loader } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 

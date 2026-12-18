@@ -1,4 +1,4 @@
-import CreateWorkSpaceModal from "@/components/CreateWorkSpaceModal";
+import CreateWorkSpaceModal from "@/components/workspace/CreateWorkSpaceModal";
 import Navbar from "@/components/Navbar";
 import SideBar from "@/components/SideBar";
 import { NuqsAdapter } from "nuqs/adapters/next/app";

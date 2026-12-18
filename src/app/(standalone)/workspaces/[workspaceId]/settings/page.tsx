@@ -5,7 +5,7 @@ import db from "@/db_config/connectDB";
 import { workSpaces } from "@/db_config/schema/allSchemas";
 import { eq } from "drizzle-orm";
 
-import UpdateWorkSpaceForm from "@/components/UpdateWorkspaceForm";
+import UpdateWorkSpaceForm from "@/components/workspace/UpdateWorkspaceForm";
 
 import { redirect } from "next/navigation";
 
