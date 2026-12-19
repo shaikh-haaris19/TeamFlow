@@ -56,11 +56,22 @@ const JoinWorkspaceForm = ({
 
         } catch (error) {
 
+
             console.error("Error joining workspace:", error);
-            toast.add({
-                type: "error",
-                description: "An error occurred while joining the workspace.",
-            })
+            if (axios.isAxiosError(error)) {
+
+                toast.add({
+                    type: "error",
+                    description: error.response?.data?.error,
+                })
+
+            } else {
+                
+                toast.add({
+                    type: "error",
+                    description: "An error occurred while joining the workspace.",
+                })
+            }
 
         } finally {
             setIsJoining(false);
