@@ -4,7 +4,7 @@ import { workSpaces } from "@/db_config/schema/workSpace";
 import { eq } from "drizzle-orm";
 
 import { getClerkId } from "@/lib/auth";
-import GetRole from "@/lib/getRole";
+import { getWorkSpaceDetails } from "@/lib/getWorkSpaceDetails";
 
 import { NextResponse } from "next/server";
 
@@ -18,12 +18,12 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ works
         const { workspaceId } = await params;
         const userId = await getClerkId();
 
-        const userRole = await GetRole({ workspaceId, userId });
+        const workSpaceDetails = await getWorkSpaceDetails({ workspaceId });
 
-        if (!userRole || userRole.role !== "ADMIN") {
+        if(!workSpaceDetails || workSpaceDetails.workSpaceOwnerId !== userId) {
             return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
+                { error: "Only the workspace owner can delete the workspace" },
+                { status: 403 }
             );
         }
 

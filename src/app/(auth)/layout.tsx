@@ -6,8 +6,8 @@ interface AuthLayoutProps {
 
 export default function AuthLayout({ children }: AuthLayoutProps) {
     return (
-        <main className="bg-neutral-100 min-h-screen flex flex-col justify-center items-center">
-            <Image src="/LOGO.png" alt="TeamFlow" width={200} height={25} />
+        <main className="bg-neutral-100 min-h-screen flex flex-col justify-center items-center p-4">
+            <Image src="/LOGO.png" alt="TeamFlow" width={160} height={60} />
             {children}
         </main>
     );

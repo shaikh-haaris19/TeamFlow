@@ -107,10 +107,22 @@ const WorkSpaceMembersList = () => {
     } catch (error) {
 
       console.error("Error updating workspace member:", error);
-      toast.add({
-        type: "error",
-        description: "Something went wrong while updating workspace member.",
-      });
+
+      if (axios.isAxiosError(error)) {
+
+        toast.add({
+          type: "error",
+          description: error.response?.data?.error,
+        });
+
+      } else {
+
+        toast.add({
+          type: "error",
+          description: "Something went wrong while updating workspace member.",
+        });
+
+      }
 
     } finally {
       setIsUpdating(false);
@@ -145,10 +157,22 @@ const WorkSpaceMembersList = () => {
     } catch (error) {
 
       console.error("Error deleting workspace member:", error);
-      toast.add({
-        type: "error",
-        description: "Something went wrong while deleting workspace member.",
-      });
+
+      if (axios.isAxiosError(error)) {
+
+        toast.add({
+          type: "error",
+          description: error.response?.data?.error,
+        });
+
+      } else {
+
+        toast.add({
+          type: "error",
+          description: "Something went wrong while deleting workspace member.",
+        });
+
+      }
 
     } finally {
       setIsDeleting(false);

@@ -30,13 +30,18 @@ export async function POST(req: Request) {
         // GET A UNIQUE INVITE CODE
         const inviteCode = genInviteCode();
 
+        console.log(workspaceId, name, imageUrl, inviteCode, clerkId);
+
         // SAVE THE WORKSPACE TO THE DATABASE
         await db.insert(workSpaces).values({
             workspaceId,
             name,
             imageUrl,
-            inviteCode
+            inviteCode,
+            workspaceOwnerId: clerkId
         });
+
+        console.log("Workspace created successfully:", workspaceId);
 
         // ASSOCIATE THE USER WITH THE WORKSPACE
         await db.insert(workSpacesMembers).values({
@@ -51,6 +56,13 @@ export async function POST(req: Request) {
     } catch (error) {
 
         console.error("Error creating workspace:", error);
+
+        if (error instanceof Error) {
+            console.error("Error message:", error.message);
+            console.error("Error stack:", error.stack);
+        }
+
+
         return Response.json({ message: "Error creating workspace" }, { status: 500 });
 
     }

@@ -1,0 +1,1 @@
+ALTER TABLE `workSpaces` ADD CONSTRAINT `workSpaces_workspaceOwnerId_users_clerkId_fk` FOREIGN KEY (`workspaceOwnerId`) REFERENCES `users`(`clerkId`) ON DELETE no action ON UPDATE no action;

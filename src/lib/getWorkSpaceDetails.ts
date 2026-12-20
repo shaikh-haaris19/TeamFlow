@@ -14,19 +14,20 @@ export const getWorkSpaceDetails = async ({ workspaceId }: { workspaceId: string
         redirect("/sign-in");
     }
 
-    const workspace = await db
+    const [workspace] = await db
         .select()
         .from(workSpaces)
         .where(eq(workSpaces.workspaceId, workspaceId));
 
-    if (!workspace || workspace.length === 0) {
+    if (!workspace) {
         redirect("/");
     }
 
     return {
-        workspaceId: workspace[0].workspaceId,
-        workspaceName: workspace[0].name,
-        workspaceInviteCode: workspace[0].inviteCode,
+        workspaceId: workspace.workspaceId,
+        workspaceName: workspace.name,
+        workspaceInviteCode: workspace.inviteCode,
+        workSpaceOwnerId: workspace.workspaceOwnerId,
     };
 
 }

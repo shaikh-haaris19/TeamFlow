@@ -36,6 +36,20 @@
       "when": 1797068692334,
       "tag": "0004_fixed_stellaris",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1797758098243,
+      "tag": "0005_even_morlun",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1797758358940,
+      "tag": "0006_military_punisher",
+      "breakpoints": true
     }
   ]
 }

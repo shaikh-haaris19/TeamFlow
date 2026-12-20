@@ -1,0 +1,1 @@
+ALTER TABLE `workSpaces` ADD `workspaceOwnerId` varchar(255) NOT NULL;
