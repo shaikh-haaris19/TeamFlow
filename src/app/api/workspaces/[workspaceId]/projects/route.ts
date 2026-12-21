@@ -8,6 +8,7 @@ import { getClerkId } from "@/lib/auth";
 import GetRole from "@/lib/getRole";
 
 import { randomUUID } from "crypto";
+import { NextRequest } from "next/server";
 
 
 // CREATE PROJECT API
@@ -98,6 +99,51 @@ export async function GET(req: Request, { params }: { params: Promise<{ workspac
 
         return Response.json({ message: "Error creating workspace" }, { status: 500 });
 
+    }
+
+}
+
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ workspaceId: string }> }) {
+
+    try {
+
+        // GETS THE USER ID OF THE CURRENTLY LOGGED-IN USER
+        const userId = await getClerkId();
+
+        // GETS THE WORKSPACE ID FROM THE QUERY PARAMS
+        const { workspaceId } = await params;
+
+        // GET THE ROLE OF THE CURRENT USER IN THE SPECIFIED WORKSPACE
+        const userRoleInWorkspace = await GetRole({ workspaceId, userId });
+
+        // USER MUST BE A MEMBER/ADMIN OF THE WORKSPACE TO UPDATE IT
+        if (!userRoleInWorkspace) {
+            return Response.json({ message: "Unauthorized" }, { status: 403 });
+        }
+
+        // GET THE UPDATED DATA FROM THE REQUEST BODY & projectId FROM QUERY PARAMS
+        const { name, imageUrl } = await req.json();
+        const projectId = req.nextUrl.searchParams.get('projectId');
+
+        if (!projectId) {
+            return Response.json({ error: "Project ID is required" }, { status: 400 });
+        }
+
+        // UPDATE THE WORKSPACE DETAILS IN THE DATABASE
+        await db.update(workSpaceProjects)
+            .set({
+                name,
+                imageUrl
+            })
+            .where(eq(workSpaceProjects.id, projectId));
+
+        return Response.json({ success: true, message: "Project updated successfully", projectId }, { status: 200 });
+
+    } catch (error) {
+
+        console.error("Error updating project:", error);
+        return Response.json({ message: "Error updating project" }, { status: 500 });
+        
     }
 
 }

@@ -5,24 +5,26 @@ import {
     Avatar,
     AvatarFallback,
 } from "@/components/ui/avatar"
+import { cn } from "@/lib/utils";
 
 interface WorkSpaceProjectAvatarProps {
     name: string;
-    imageUrl?: string;
+    imageUrl?: string | null;
+    className?: string;
 }
 
-const ProjectAvatar = ({ name, imageUrl }: WorkSpaceProjectAvatarProps) => {
+const ProjectAvatar = ({ name, imageUrl, className }: WorkSpaceProjectAvatarProps) => {
 
     if (imageUrl) {
         return (
-            <div className="size-5 relative rounded-md overflow-hidden">
+            <div className={cn("size-5 relative rounded-md overflow-hidden", className)}>
                 <Image src={imageUrl} alt={name} fill className="object-cover" />
             </div>
         )
     }
 
     return (
-        <Avatar className="size-5 rounded-md">
+        <Avatar className={cn("size-5 rounded-md", className)}>
             <AvatarFallback className="text-white bg-blue-600 font-semibold text-sm uppercase rounded-md">
                 {name[0]}
             </AvatarFallback>

@@ -20,7 +20,7 @@ export const getWorkSpaceDetails = async ({ workspaceId }: { workspaceId: string
         .where(eq(workSpaces.workspaceId, workspaceId));
 
     if (!workspace) {
-        redirect("/");
+        throw new Error("Workspace not found");
     }
 
     return {
