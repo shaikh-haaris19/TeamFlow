@@ -5,6 +5,7 @@ import { Separator } from './ui/separator'
 
 import Navigation from './Navigation'
 import WorkSpaceSwitcher from './workspace/WorkSpaceSwitcher'
+import WorkSpaceProjects from './workspace/workSpaceProject/Projects'
 
 const SideBar = () => {
   return (
@@ -21,6 +22,10 @@ const SideBar = () => {
       <Separator className="my-4 bg-black" />
 
       <Navigation />
+
+      <Separator className="my-4 bg-black" />
+
+      <WorkSpaceProjects />
 
     </aside>
   )

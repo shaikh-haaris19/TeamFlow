@@ -1,6 +1,6 @@
 'use client'
 
-import ResponsiveModal from "../ResponsiveModal";
+import ResponsiveModal from "./ResponsiveModal";
 import CreateWorkspaceForm from "./CreateWorkspaceForm";
 
 import { useCreateWorkspaceModal } from "@/app/(dashboard)/workspaces/hooks/use-create-workspace-modal";

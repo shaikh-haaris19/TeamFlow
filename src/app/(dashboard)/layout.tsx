@@ -1,6 +1,9 @@
 import CreateWorkSpaceModal from "@/components/workspace/CreateWorkSpaceModal";
+import CreateProjectModal from "@/components/workspace/workSpaceProject/CreateProjectModal";
+
 import Navbar from "@/components/Navbar";
 import SideBar from "@/components/SideBar";
+
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";
 
@@ -30,6 +33,10 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
                 */}
                 <Suspense fallback={null}>
                     <CreateWorkSpaceModal />
+                </Suspense>
+
+                <Suspense fallback={null}>
+                    <CreateProjectModal />
                 </Suspense>
 
                 <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">

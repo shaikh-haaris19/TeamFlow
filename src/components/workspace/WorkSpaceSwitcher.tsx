@@ -72,7 +72,10 @@ const NavigateWorkSpaces = () => {
     return (
 
         loading ? (
-            <Loader className="animate-spin" />
+            <div className="flex justify-left items-center gap-x-2">
+                <Loader className="animate-spin" />
+                <p className="text-sm text-neutral-500">Loading Workspaces...</p>
+            </div>
 
         ) : (
             <div className="flex flex-col gap-y-2">

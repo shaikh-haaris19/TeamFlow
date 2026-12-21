@@ -1,6 +1,6 @@
 import { getClerkId } from '@/lib/auth';
 
-import WorkSpaceMembersList from '@/components/workspace/WorkSpaceMembersList';
+import WorkSpaceMembersList from '@/components/workspace/workSpaceMember/WorkSpaceMembersList';
 
 const WorkSpaceMembers = async () => {
 

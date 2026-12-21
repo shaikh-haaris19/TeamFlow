@@ -21,9 +21,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
-import { toast } from "../ui/toast";
+import { Button } from "../../ui/button";
+import { Separator } from "../../ui/separator";
+import { toast } from "../../ui/toast";
 import { Loader, MoreVerticalIcon } from "lucide-react";
 
 import axios from "axios";

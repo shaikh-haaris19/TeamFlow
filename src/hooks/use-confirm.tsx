@@ -1,6 +1,6 @@
 import { JSX, useState } from 'react'
 
-import ResponsiveModal from '@/components/ResponsiveModal'
+import ResponsiveModal from '@/components/workspace/ResponsiveModal'
 
 import {
     Card,
