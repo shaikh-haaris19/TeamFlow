@@ -3,9 +3,10 @@ import Link from "next/link";
 import { getClerkId } from "@/lib/auth";
 import { getProjectDetails } from "@/lib/getProjectDetails";
 
+import TaskSwitcher from "@/components/workspace/tasks/taskSwitcher";
 import ProjectAvatar from "@/components/workspace/workSpaceProject/ProjectAvatar";
-import { Button } from "@/components/ui/button";
 
+import { Button } from "@/components/ui/button";
 import { PencilIcon } from "lucide-react";
 
 interface WorkSpaceProjectProps {
@@ -56,6 +57,8 @@ const WorkSpaceProject = async ({
         </div>
 
       </div>
+
+      <TaskSwitcher />
 
     </div>
   )

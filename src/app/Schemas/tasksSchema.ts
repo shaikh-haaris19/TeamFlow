@@ -1,0 +1,20 @@
+import { z } from "zod";
+
+export const createTaskSchema = z.object({
+
+    name: z.string().min(1, { message: "Task Name is required" }),
+
+    description: z.string().optional(),
+
+    status: z.enum(["BACKLOG", "TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"], { message: "Invalid status" }),
+
+    workspaceId: z.string().trim().min(1, { message: "Workspace ID is required" }),
+
+    projectId: z.string().trim().min(1, { message: "Project ID is required" }),
+
+    assignedId: z.string().trim().min(1, { message: "Assigned ID is required" }),
+
+    dueDate: z.coerce.date()
+
+})
+

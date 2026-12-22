@@ -1,10 +1,8 @@
 import db from "@/db_config/connectDB";
-import { workSpaces } from "@/db_config/schema/workSpace";
 
 import { eq } from "drizzle-orm";
 
 import { getClerkId } from "@/lib/auth";
-import { getProjectDetails } from "@/lib/getProjectDetails";
 import getRole from "@/lib/getRole";
 
 import { NextResponse } from "next/server";

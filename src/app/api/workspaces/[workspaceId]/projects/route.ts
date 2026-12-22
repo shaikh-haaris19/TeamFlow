@@ -103,6 +103,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ workspac
 
 }
 
+// UPDATE PROJECT API
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ workspaceId: string }> }) {
 
     try {
