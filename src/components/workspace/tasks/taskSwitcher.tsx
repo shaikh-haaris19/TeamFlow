@@ -1,9 +1,16 @@
+"use client"
+
+import { useCreateTaskModal } from "@/app/(dashboard)/workspaces/[workspaceId]/projects/[projectId]/(tasks)/hooks/use-create-task-modal"
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { PlusIcon } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 
-const taskSwitcher = () => {
+const TaskSwitcher = () => {
+
+    const { openModal } = useCreateTaskModal()
+
     return (
         <Tabs className="flex-1 w-full border rounded-lg">
 
@@ -26,7 +33,7 @@ const taskSwitcher = () => {
 
                     </TabsList>
 
-                    <Button className="w-full lg:w-auto" size="sm">
+                    <Button onClick={openModal} className="w-full lg:w-auto" size="sm">
                         <PlusIcon className="size-4 mr-2" />
                         New
                     </Button>
@@ -62,4 +69,4 @@ const taskSwitcher = () => {
     )
 }
 
-export default taskSwitcher
+export default TaskSwitcher

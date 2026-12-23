@@ -1,5 +1,6 @@
 import CreateWorkSpaceModal from "@/components/workspace/CreateWorkSpaceModal";
 import CreateProjectModal from "@/components/workspace/workSpaceProject/CreateProjectModal";
+import CreateTaskModal from "@/components/workspace/tasks/CreateTaskModal";
 
 import Navbar from "@/components/Navbar";
 import SideBar from "@/components/SideBar";
@@ -37,6 +38,10 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
 
                 <Suspense fallback={null}>
                     <CreateProjectModal />
+                </Suspense>
+
+                <Suspense fallback={null}>
+                    <CreateTaskModal />
                 </Suspense>
 
                 <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">

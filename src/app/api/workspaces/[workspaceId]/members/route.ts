@@ -33,6 +33,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ workspac
             .select({
                 workspaceMemberId: workSpacesMembers.id,
                 role: workSpacesMembers.role,
+                userId: users.clerkId,
                 firstName: users.firstName,
                 lastName: users.lastName,
                 email: users.email,

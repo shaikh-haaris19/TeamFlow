@@ -6,7 +6,7 @@ export const createTaskSchema = z.object({
 
     description: z.string().optional(),
 
-    status: z.enum(["BACKLOG", "TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"], { message: "Invalid status" }),
+    status: z.enum(["BACKLOG", "TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"], { message: "Please select a status" }),
 
     workspaceId: z.string().trim().min(1, { message: "Workspace ID is required" }),
 
@@ -14,7 +14,7 @@ export const createTaskSchema = z.object({
 
     assignedId: z.string().trim().min(1, { message: "Assigned ID is required" }),
 
-    dueDate: z.coerce.date()
+    dueDate: z.date({ message: "Please Select a Due Date" })
 
 })
 

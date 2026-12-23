@@ -32,6 +32,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ workspa
 
         const { name, description, status, assignedId, dueDate } = await req.json();
 
+        console.log("Creating task with data:", { name, description, status, assignedId, dueDate, workspaceId, projectId });
+
         const [highestPositionTask] = await db
             .select({
                 position: projectTasks.position
@@ -55,6 +57,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ workspa
         // SAVE THE TASK TO THE DATABASE
         const taskId = randomUUID();
 
+        console.log("Creating task with ID:", taskId, "in workspace:", workspaceId, "and project:", projectId);
+
         await db
             .insert(projectTasks)
             .values({
@@ -65,7 +69,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ workspa
                 name,
                 description,
                 status,
-                dueDate,
+                dueDate: new Date(dueDate),
                 position: newPosition
             });
 
