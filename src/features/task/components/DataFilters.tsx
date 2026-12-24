@@ -162,7 +162,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
             <Select
                 value={status ?? "all"}
                 onValueChange={(value) => {
-                    onFilterChange("status", value);
+                    onFilterChange("status", value ?? "all");
                 }}
             >
                 <SelectTrigger className="w-full lg:w-auto h-8">
@@ -194,7 +194,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
             <Select
                 value={assigneeId ?? "all"}
                 onValueChange={(value) => {
-                    onFilterChange("assigneeId", value);
+                    onFilterChange("assigneeId", value ?? "all");
                 }}
             >
                 <SelectTrigger className="w-full lg:w-auto h-8">
