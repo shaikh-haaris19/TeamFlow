@@ -1,6 +1,6 @@
 import { eq, and } from "drizzle-orm";
-import { workSpacesMembers } from "@/db_config/schema/allSchemas";
-import db from "@/db_config/connectDB";
+import { workSpacesMembers } from "@/db/schema/allSchemas";
+import db from "@/db/connectDB";
 
 
 interface GetRoleProps {

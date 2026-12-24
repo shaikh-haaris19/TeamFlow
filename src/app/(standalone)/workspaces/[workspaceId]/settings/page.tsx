@@ -1,11 +1,11 @@
 
 import { getClerkId } from "@/lib/auth";
 
-import db from "@/db_config/connectDB";
-import { workSpaces } from "@/db_config/schema/allSchemas";
+import db from "@/db/connectDB";
+import { workSpaces } from "@/db/schema/allSchemas";
 import { eq } from "drizzle-orm";
 
-import UpdateWorkSpaceForm from "@/components/workspace/UpdateWorkspaceForm";
+import UpdateWorkSpaceForm from "@/features/workspace/components/UpdateWorkspaceForm";
 
 import { redirect } from "next/navigation";
 

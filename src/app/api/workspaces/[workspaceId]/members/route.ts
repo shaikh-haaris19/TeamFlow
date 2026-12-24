@@ -1,6 +1,6 @@
-import db from "@/db_config/connectDB";
-import { users } from "@/db_config/schema/allSchemas";
-import { workSpacesMembers } from "@/db_config/schema/workSpaceMember";
+import db from "@/db/connectDB";
+import { users } from "@/db/schema/allSchemas";
+import { workSpacesMembers } from "@/db/schema/workSpaceMember";
 
 import { getClerkId } from "@/lib/auth";
 import GetRole from "@/lib/getRole";

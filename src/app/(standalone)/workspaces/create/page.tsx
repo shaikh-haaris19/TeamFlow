@@ -1,6 +1,6 @@
 import { getClerkId } from "@/lib/auth";
 
-import CreateWorkSpaceForm from "@/components/workspace/CreateWorkspaceForm";
+import CreateWorkSpaceForm from "@/features/workspace/components/CreateWorkspaceForm";
 
 const CreateWorkSpace = async () => {
 

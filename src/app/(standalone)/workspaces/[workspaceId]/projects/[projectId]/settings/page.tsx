@@ -1,8 +1,8 @@
 
 import { getClerkId } from "@/lib/auth";
 
-import { getProjectDetails } from "@/lib/getProjectDetails";
-import UpdateProjectForm from "@/components/workspace/workSpaceProject/UpdateProjectForm";
+import { getProjectDetails } from "@/features/project/queries/getProjectDetails";
+import UpdateProjectForm from "@/features/project/components/UpdateProjectForm";
 
 interface WorkSpaceIdSettingsPageProps {
   params: Promise<{ workspaceId: string, projectId: string }>;

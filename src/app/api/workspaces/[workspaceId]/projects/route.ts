@@ -1,6 +1,6 @@
-import db from "@/db_config/connectDB";
+import db from "@/db/connectDB";
 
-import { workSpaceProjects } from "@/db_config/schema/workSpaceProject";
+import { workSpaceProjects } from "@/db/schema/workSpaceProject";
 
 import { eq, desc } from "drizzle-orm";
 

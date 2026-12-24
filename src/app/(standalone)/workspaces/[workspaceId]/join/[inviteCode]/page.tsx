@@ -1,7 +1,7 @@
 import { getClerkId } from '@/lib/auth'
-import { getWorkSpaceDetails } from '@/lib/getWorkSpaceDetails';
+import { getWorkSpaceDetails } from '@/features/workspace/queries/getWorkSpaceDetails';
 
-import JoinWorkspaceForm from '@/components/workspace/JoinWorkspaceForm';
+import JoinWorkspaceForm from '@/features/workspace/components/JoinWorkspaceForm';
 
 interface WorkSpaceJoinPageProps {
     params: Promise<{ workspaceId: string }>;

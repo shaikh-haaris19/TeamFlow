@@ -1,4 +1,4 @@
-import db from "@/db_config/connectDB";
+import db from "@/db/connectDB";
 
 import { eq } from "drizzle-orm";
 
@@ -6,7 +6,7 @@ import { getClerkId } from "@/lib/auth";
 import getRole from "@/lib/getRole";
 
 import { NextResponse } from "next/server";
-import { workSpaceProjects } from "@/db_config/schema/workSpaceProject";
+import { workSpaceProjects } from "@/db/schema/workSpaceProject";
 
 
 

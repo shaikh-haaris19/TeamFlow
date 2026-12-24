@@ -1,9 +1,11 @@
 import { redirect } from "next/navigation";
+
+import db from "@/db/connectDB";
+import { workSpaces } from "@/db/schema/workSpace";
+import { workSpacesMembers } from "@/db/schema/allSchemas";
 import { eq, desc } from "drizzle-orm";
+
 import { getClerkId } from "@/lib/auth";
-import { workSpaces } from "@/db_config/schema/workSpace";
-import { workSpacesMembers } from "@/db_config/schema/allSchemas";
-import db from "@/db_config/connectDB";
 
 export default async function Home() {
 

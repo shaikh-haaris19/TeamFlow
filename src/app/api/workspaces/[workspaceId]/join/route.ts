@@ -1,6 +1,6 @@
-import db from "@/db_config/connectDB";
-import { workSpaces } from "@/db_config/schema/workSpace";
-import { workSpacesMembers } from "@/db_config/schema/workSpaceMember";
+import db from "@/db/connectDB";
+import { workSpaces } from "@/db/schema/workSpace";
+import { workSpacesMembers } from "@/db/schema/workSpaceMember";
 
 import { eq } from "drizzle-orm";
 

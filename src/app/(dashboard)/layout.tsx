@@ -1,9 +1,9 @@
-import CreateWorkSpaceModal from "@/components/workspace/CreateWorkSpaceModal";
-import CreateProjectModal from "@/components/workspace/workSpaceProject/CreateProjectModal";
-import CreateTaskModal from "@/components/workspace/tasks/CreateTaskModal";
+import CreateWorkSpaceModal from "@/features/workspace/components/CreateWorkSpaceModal";
+import CreateProjectModal from "@/features/project/components/CreateProjectModal";
+import CreateTaskModal from "@/features/task/components/CreateTaskModal";
 
-import Navbar from "@/components/Navbar";
-import SideBar from "@/components/SideBar";
+import Navbar from "@/components/layout/Navbar";
+import SideBar from "@/components/layout/SideBar";
 
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";

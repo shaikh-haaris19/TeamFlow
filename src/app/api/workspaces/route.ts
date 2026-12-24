@@ -1,8 +1,8 @@
-import db from "@/db_config/connectDB";
+import db from "@/db/connectDB";
 import { NextRequest } from "next/server";
 
-import { workSpacesMembers } from "@/db_config/schema/workSpaceMember";
-import { workSpaces } from "@/db_config/schema/workSpace";
+import { workSpacesMembers } from "@/db/schema/workSpaceMember";
+import { workSpaces } from "@/db/schema/workSpace";
 
 import { getClerkId } from "@/lib/auth";
 
@@ -30,8 +30,6 @@ export async function POST(req: Request) {
         // GET A UNIQUE INVITE CODE
         const inviteCode = genInviteCode();
 
-        console.log(workspaceId, name, imageUrl, inviteCode, clerkId);
-
         // SAVE THE WORKSPACE TO THE DATABASE
         await db.insert(workSpaces).values({
             workspaceId,
@@ -40,8 +38,6 @@ export async function POST(req: Request) {
             inviteCode,
             workspaceOwnerId: clerkId
         });
-
-        console.log("Workspace created successfully:", workspaceId);
 
         // ASSOCIATE THE USER WITH THE WORKSPACE
         await db.insert(workSpacesMembers).values({

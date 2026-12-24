@@ -1,9 +1,9 @@
-import db from "@/db_config/connectDB";
+import db from "@/db/connectDB";
 import { z } from "zod";
 
-import { users } from "@/db_config/schema/allSchemas";
-import { workSpaceProjects } from "@/db_config/schema/workSpaceProject";
-import { projectTasks } from "@/db_config/schema/tasks";
+import { users } from "@/db/schema/allSchemas";
+import { workSpaceProjects } from "@/db/schema/workSpaceProject";
+import { projectTasks } from "@/db/schema/tasks";
 
 import { eq, desc, asc, and, SQL, like, gte, lt } from "drizzle-orm";
 
@@ -32,8 +32,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ workspa
 
         const { name, description, status, assignedId, dueDate } = await req.json();
 
-        console.log("Creating task with data:", { name, description, status, assignedId, dueDate, workspaceId, projectId });
-
         const [highestPositionTask] = await db
             .select({
                 position: projectTasks.position
@@ -56,8 +54,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ workspa
 
         // SAVE THE TASK TO THE DATABASE
         const taskId = randomUUID();
-
-        console.log("Creating task with ID:", taskId, "in workspace:", workspaceId, "and project:", projectId);
 
         await db
             .insert(projectTasks)
