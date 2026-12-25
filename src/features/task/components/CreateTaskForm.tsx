@@ -43,6 +43,7 @@ import { Separator } from "@/components/ui/separator"
 import { toast } from "@/components/ui/toast"
 
 import axios from "axios"
+import UseProjectId from "@/features/project/hooks/use-project-id"
 
 interface CreateTaskFormProps {
 
@@ -65,6 +66,7 @@ interface CreateTaskFormProps {
 const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskFormProps) => {
 
     const workspaceId = UseWorkSpaceId()
+    const projectId = UseProjectId()
 
     const router = useRouter()
 
@@ -72,10 +74,10 @@ const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskF
         resolver: zodResolver(createTaskSchema),
         defaultValues: {
             workspaceId,
+            projectId,
             name: "",
             description: "",
             assignedId: "",
-            projectId: "",
         },
     })
 
@@ -93,7 +95,7 @@ const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskF
             }
 
 
-            const { data } = await axios.post(`/api/workspaces/${workspaceId}/projects/${formData.projectId}/tasks`, reqBody);
+            const { data } = await axios.post(`/api/workspaces/${workspaceId}/projects/${projectId}/tasks`, reqBody);
 
             if (data.success) {
 
@@ -104,7 +106,7 @@ const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskF
 
                 form.reset();
 
-                router.push(`/workspaces/${workspaceId}/projects/${formData.projectId}`);
+                router.push(`/workspaces/${workspaceId}/projects/${projectId}`);
 
             }
 
@@ -274,55 +276,6 @@ const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskF
                                             <SelectItem value={TaskStatus.IN_PROGRESS}>In Progress</SelectItem>
                                             <SelectItem value={TaskStatus.IN_REVIEW}>In Review</SelectItem>
                                             <SelectItem value={TaskStatus.DONE}>Done</SelectItem>
-                                        </SelectContent>
-
-                                    </Select>
-
-                                    {fieldState.invalid && <FieldError className="pl-1" errors={[fieldState.error]} />}
-                                </Field>
-                            )}
-                        />
-
-                        {/* TASK PROJECT ID */}
-                        <Controller
-                            name="projectId"
-                            control={form.control}
-                            render={({ field, fieldState }) => (
-                                <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel htmlFor={field.name} className="text-sm pl-1 font-semibold">
-                                        Task Project
-                                    </FieldLabel>
-
-                                    <Select
-                                        value={field.value}
-                                        onValueChange={(value) => field.onChange(value)}
-                                    >
-
-                                        <SelectTrigger>
-                                            <SelectValue placeholder="Select a Project">
-                                                {projectOptions.find(
-                                                    (project) => project.id === field.value
-                                                )?.name}
-                                            </SelectValue>
-                                        </SelectTrigger>
-
-                                        <SelectContent>
-                                            {
-                                                projectOptions.map((project) => (
-                                                    <SelectItem key={project.id} value={project.id}>
-                                                        <div className="flex items-center gap-x-2">
-
-                                                            <ProjectAvatar className="size-6"
-                                                                name={project.name}
-                                                                imageUrl={project.imageUrl}
-                                                            />
-
-                                                            {project.name}
-
-                                                        </div>
-                                                    </SelectItem>
-                                                ))
-                                            }
                                         </SelectContent>
 
                                     </Select>

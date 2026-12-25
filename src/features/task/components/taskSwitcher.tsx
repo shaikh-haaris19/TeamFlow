@@ -15,34 +15,13 @@ import { Loader, PlusIcon } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import { toast } from "@/components/ui/toast"
 
-import axios from "axios"
 import useTaskFilters from "../hooks/use-task-filters"
+import { DataTable } from "./DataTable"
+import { columns } from "./Columns"
+import { Task } from "../types/task"
 
-interface Task {
-    task: {
-        id: string,
-        workspaceId: string,
-        projectId: string,
-        assignedId: string,
-        name: string,
-        description: string,
-        dueDate: string,
-        status: string,
-        position: number,
-    },
-
-    project: {
-        id: string,
-        name: string,
-    },
-
-    assignee: {
-        id: string,
-        firstName: string,
-        lastName: string,
-        email: string,
-    },
-}
+import axios from "axios"
+import { FetchTasksApiResponseType, FetchTaskItemType } from "../types/fetchTasksApiResponseType"
 
 const TaskSwitcher = () => {
 
@@ -51,7 +30,7 @@ const TaskSwitcher = () => {
 
     const { openModal } = useCreateTaskModal()
 
-    const [tasks, setTasks] = useState<Task[]>([])
+    const [tasks, setTasks] = useState<FetchTaskItemType[]>([])
     const [loading, setLoading] = useState(false)
 
     const [view, setView] = useQueryState('Task-View', {
@@ -72,7 +51,7 @@ const TaskSwitcher = () => {
 
         try {
 
-            const { data } = await axios.get(`/api/workspaces/${workspaceId}/projects/${projectId}/tasks`, {
+            const { data } : { data: FetchTasksApiResponseType } = await axios.get(`/api/workspaces/${workspaceId}/projects/${projectId}/tasks`, {
                 params: {
                     assigneeId: assigneeId ?? undefined,
                     status: status ?? undefined,
@@ -80,17 +59,18 @@ const TaskSwitcher = () => {
                     dueDate: dueDate ?? undefined
                 }
             })
+
             setTasks(data.tasks)
-            console.log("Fetched tasks:", data.tasks)
+            console.log("Fetched tasks Details:", data.tasks)
 
         } catch (error) {
             console.error("Error fetching tasks:", error);
 
-            if(axios.isAxiosError(error)){
+            if (axios.isAxiosError(error)) {
 
                 toast.add({
                     type: "Error",
-                    description: error.response?.data?.message ,
+                    description: error.response?.data?.message,
                 });
 
             } else {
@@ -159,7 +139,7 @@ const TaskSwitcher = () => {
                         <>
 
                             <TabsContent value="table" className="mt-0">
-                                Data Table
+                                <DataTable columns={columns} data={tasks} />
                             </TabsContent>
 
                             <TabsContent value="kanban" className="mt-0">
