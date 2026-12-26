@@ -57,7 +57,7 @@ interface UpdateProjectFormProps {
         projectId: string;
         status: TaskStatus;
         assignedId: string;
-        dueDate: Date;
+        dueDate: string;
     };
     memberOptions: {
         id: string;

@@ -7,7 +7,7 @@ import UseWorkSpaceId from '@/features/workspace/hooks/use-workspace-id'
 import UseProjectId from '@/features/project/hooks/use-project-id'
 
 import EditTaskForm from './EditTaskForm'
-import { type Task } from '../types/task'
+import { Task } from '../types/task'
 
 import { Card, CardContent } from '@/components/ui/card'
 import { Loader } from 'lucide-react'
@@ -88,7 +88,7 @@ const CreateTaskFormWrapper = ({ onCancel, taskId }: CreateTaskFormWrapperProps)
                     projectId: taskDetails.projectId,
                     status: taskDetails.status,
                     assignedId: taskDetails.assignedId,
-                    dueDate: taskDetails.dueDate as Date,
+                    dueDate: taskDetails.dueDate
                 }}
                 memberOptions={memberOptions}
             />
