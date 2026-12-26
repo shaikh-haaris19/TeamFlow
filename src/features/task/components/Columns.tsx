@@ -2,39 +2,26 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { ArrowUpDown, MoreVertical } from "lucide-react"
+import { ArrowUpDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
 import { type DataTableFeatures } from "./DataTableFeatures"
-import { FetchTaskItemType } from "../types/fetchTasksApiResponseType"
+import { type FetchTaskItemType } from "../types/fetchTasksApiResponseType"
 
 import WorkSpaceMemberAvatar from "@/features/member/components/WorkSpaceMemberAvatar"
 
 import TaskDate from "./TaskDate"
+import TaskActions from "./TaskActions"
 
 import { snakeCaseToTitleCase } from "@/lib/snakeCaseToTitleCase"
-import TaskActions from "./TaskActions"
 
 const columnHelper = createColumnHelper<DataTableFeatures, FetchTaskItemType>()
 
 export const columns = columnHelper.columns([
 
     columnHelper.accessor("task.name", {
-        header: ({ column }) => {
-            return (
-                <Button
-                    size="xs"
-                    variant="ghost"
-                    onClick={() =>
-                        column.toggleSorting(column.getIsSorted() === "asc")
-                    }
-                >
-                    Name
-                    <ArrowUpDown className="ml-2 h-4 w-4" />
-                </Button>
-            )
-        },
+        header: "Task Name",
         cell: ({ row }) => {
             const name = row.original.task.name
 
@@ -43,18 +30,7 @@ export const columns = columnHelper.columns([
     }),
 
     columnHelper.accessor("assignee", {
-        header: ({ column }) => {
-            return (
-                <Button
-                    size="xs"
-                    variant="ghost"
-                    onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-                >
-                    Assignee
-                    <ArrowUpDown className="ml-2 h-4 w-4" />
-                </Button>
-            )
-        },
+        header: "Assignee",
         cell: ({ row }) => {
             const assignee: FetchTaskItemType["assignee"] = row.original.assignee
             return (
@@ -109,13 +85,15 @@ export const columns = columnHelper.columns([
 
     columnHelper.accessor("task.id", {
         id: "actions",
+        header: "Actions",
         cell: ({ row }) => {
 
             const taskId: FetchTaskItemType["task"]["id"] = row.original.task.id
             const projectId: FetchTaskItemType["task"]["projectId"] = row.original.project.id
+            const workspaceId: FetchTaskItemType["task"]["workspaceId"] = row.original.workspace.id
 
             return (
-                <TaskActions id={taskId} projectId={projectId} />
+                <TaskActions id={taskId} projectId={projectId} workspaceId={workspaceId} />
             )
         }
     }),

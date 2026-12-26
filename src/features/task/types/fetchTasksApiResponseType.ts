@@ -3,10 +3,17 @@ import { Task } from "./task";
 export type FetchTaskItemType = {
 
     task: Task;
+
+    workspace: {
+        id: string;
+        name: string;
+    };
+
     project: {
         id: string;
         name: string;
     };
+
     assignee: {
         id: string;
         firstName: string;

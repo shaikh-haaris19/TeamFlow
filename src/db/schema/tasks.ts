@@ -1,4 +1,4 @@
-import { mysqlTable, varchar, timestamp, mysqlEnum, int } from 'drizzle-orm/mysql-core';
+import { mysqlTable, varchar, mysqlEnum, int, date } from 'drizzle-orm/mysql-core';
 import { users, workSpaces, workSpaceProjects } from './allSchemas';
 
 export const projectTasks = mysqlTable("tasks", {
@@ -15,7 +15,7 @@ export const projectTasks = mysqlTable("tasks", {
 
     description: varchar({ length: 2000 }),
 
-    dueDate: timestamp().notNull(),
+    dueDate: date({ mode: "string" }).notNull(),
 
     status: mysqlEnum(["BACKLOG", "TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"]).notNull(),
 

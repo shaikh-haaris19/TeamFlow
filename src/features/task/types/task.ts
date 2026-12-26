@@ -8,6 +8,6 @@ export type Task = {
     workspaceId: string;
     projectId: string;
     assignedId: string;
-    dueDate: string;
+    dueDate: string | Date;
     position: number;
 }

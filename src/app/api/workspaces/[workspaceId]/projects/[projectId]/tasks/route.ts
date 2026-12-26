@@ -1,11 +1,11 @@
 import db from "@/db/connectDB";
 import { z } from "zod";
 
-import { users } from "@/db/schema/allSchemas";
+import { users, workSpaces } from "@/db/schema/allSchemas";
 import { workSpaceProjects } from "@/db/schema/workSpaceProject";
 import { projectTasks } from "@/db/schema/tasks";
 
-import { eq, desc, asc, and, SQL, like, gte, lt } from "drizzle-orm";
+import { eq, desc, asc, and, SQL, like } from "drizzle-orm";
 
 import { getClerkId } from "@/lib/auth";
 import GetRole from "@/lib/getRole";
@@ -16,7 +16,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 
 // CREATE TASK API
-export async function POST(req: Request, { params }: { params: Promise<{ workspaceId: string, projectId: string }> }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ workspaceId: string, projectId: string }> }) {
 
     try {
 
@@ -65,7 +65,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ workspa
                 name,
                 description,
                 status,
-                dueDate: new Date(dueDate),
+                dueDate,
                 position: newPosition
             });
 
@@ -163,28 +163,26 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ work
             conditions.push(like(projectTasks.name, `%${search}%`));
         }
 
+        console.log("Due Date Filter:", dueDate);
+
         if (dueDate) {
-
-            const [year, month, day] = dueDate.split("-").map(Number);
-
-            // CREATE A RANGE FOR THE SELECTED DATE 
-            const dateOfDueSelected = new Date(
-                Date.UTC(year, month - 1, day)
-            );
-
-            const nextDateOfDueSelected = new Date(dateOfDueSelected);
-            nextDateOfDueSelected.setUTCDate(nextDateOfDueSelected.getUTCDate() + 1);
-
             conditions.push(
-                gte(projectTasks.dueDate, dateOfDueSelected),
-                lt(projectTasks.dueDate, nextDateOfDueSelected)
+                eq(projectTasks.dueDate, dueDate)
             );
         }
+
+
+        console.log("Conditions for querying tasks:", conditions);
 
         // FETCH TASKS WITH ASSOCIATED PROJECT AND ASSIGNEE DETAILS
         const tasks = await db
             .select({
                 task: projectTasks,
+
+                workspace: {
+                    id: workSpaces.workspaceId,
+                    name: workSpaces.name,
+                },
 
                 project: {
                     id: workSpaceProjects.id,
@@ -202,6 +200,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ work
             .leftJoin(
                 workSpaceProjects,
                 eq(projectTasks.projectId, workSpaceProjects.id)
+            )
+            .leftJoin(
+                workSpaces,
+                eq(projectTasks.workspaceId, workSpaces.workspaceId)
             )
             .leftJoin(
                 users,
@@ -223,6 +225,67 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ work
         }
 
         return NextResponse.json({ message: "Error retrieving tasks" }, { status: 500 });
+
+    }
+
+}
+
+
+
+
+// UPDATE TASK API
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ workspaceId: string, projectId: string }> }) {
+
+    try {
+
+        const { workspaceId, projectId } = await params;
+        const userId = await getClerkId();
+
+        const userRole = await GetRole({ workspaceId, userId });
+
+        // CHECK IF USER IS A MEMBER/ADMIN OF THE WORKSPACE 
+        if (!userRole) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
+        // GET THE TASK_ID FROM THE QUERY PARAMETERS
+        const taskId = req.nextUrl.searchParams.get("taskId");
+        if (!taskId) {
+            return NextResponse.json({ error: "Missing task ID" }, { status: 400 });
+        }
+
+        const { name, description, status, assignedId, dueDate } = await req.json();
+
+        // UPDATE THE TASK IN THE DATABASE
+        await db
+            .update(projectTasks)
+            .set({
+                name,
+                description,
+                status,
+                assignedId,
+                dueDate: new Date(dueDate)
+            })
+            .where(
+                and(
+                    eq(projectTasks.id, taskId),
+                    eq(projectTasks.projectId, projectId),
+                )
+            );
+
+        return NextResponse.json({ success: true, message: "Task updated successfully" }, { status: 200 });
+
+    } catch (error) {
+
+        console.error("Error updating task:", error);
+
+        if (error instanceof Error) {
+            console.error("Error message:", error.message);
+            console.error("Error stack:", error.stack);
+        }
+
+
+        return NextResponse.json({ message: "Error updating task" }, { status: 500 });
 
     }
 

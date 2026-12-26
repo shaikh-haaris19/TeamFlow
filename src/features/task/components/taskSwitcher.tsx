@@ -1,98 +1,34 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react";
 import { useQueryState } from 'nuqs'
+import { useTaskContext } from "../context/taskContext"
 
 import DataFilters from "./DataFilters"
-
-import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id"
-import UseProjectId from "@/features/project/hooks/use-project-id"
 import { useCreateTaskModal } from "../hooks/use-create-task-modal"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Loader, PlusIcon } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
-import { toast } from "@/components/ui/toast"
 
-import useTaskFilters from "../hooks/use-task-filters"
 import { DataTable } from "./DataTable"
 import { columns } from "./Columns"
-import { Task } from "../types/task"
-
-import axios from "axios"
-import { FetchTasksApiResponseType, FetchTaskItemType } from "../types/fetchTasksApiResponseType"
 
 const TaskSwitcher = () => {
 
-    const workspaceId = UseWorkSpaceId()
-    const projectId = UseProjectId()
+    const { tasks, loading, fetchTasks } = useTaskContext()
 
     const { openModal } = useCreateTaskModal()
-
-    const [tasks, setTasks] = useState<FetchTaskItemType[]>([])
-    const [loading, setLoading] = useState(false)
 
     const [view, setView] = useQueryState('Task-View', {
         defaultValue: 'table',
     })
 
-    const [{
-        assigneeId,
-        status,
-        search,
-        dueDate
-    }] = useTaskFilters()
-
-    // FETCH ALL TASKS
-    const fetchTasks = async () => {
-
-        setLoading(true)
-
-        try {
-
-            const { data } : { data: FetchTasksApiResponseType } = await axios.get(`/api/workspaces/${workspaceId}/projects/${projectId}/tasks`, {
-                params: {
-                    assigneeId: assigneeId ?? undefined,
-                    status: status ?? undefined,
-                    search: search ?? undefined,
-                    dueDate: dueDate ?? undefined
-                }
-            })
-
-            setTasks(data.tasks)
-            console.log("Fetched tasks Details:", data.tasks)
-
-        } catch (error) {
-            console.error("Error fetching tasks:", error);
-
-            if (axios.isAxiosError(error)) {
-
-                toast.add({
-                    type: "Error",
-                    description: error.response?.data?.message,
-                });
-
-            } else {
-
-                toast.add({
-                    type: "Error",
-                    description: "An unexpected error occurred. Please try again.",
-                });
-
-            }
-
-        } finally {
-            setLoading(false);
-        }
-
-    }
-
     useEffect(() => {
-
         fetchTasks()
+    }, [])
 
-    }, [workspaceId, projectId, assigneeId, status, search, dueDate])
 
     return (
         <Tabs value={view} onValueChange={(value) => setView(value)} className="flex-1 w-full border rounded-lg">

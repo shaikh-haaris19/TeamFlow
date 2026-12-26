@@ -1,11 +1,13 @@
 "use client"
-import { useRouter } from "next/navigation"
 
+import { useTaskContext } from "../context/taskContext";
+import { useCreateTaskModal } from "../hooks/use-create-task-modal";
 import WorkSpaceMemberAvatar from "@/features/member/components/WorkSpaceMemberAvatar"
-import ProjectAvatar from "@/features/project/components/ProjectAvatar"
+
+import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id"
+import UseProjectId from "@/features/project/hooks/use-project-id"
 
 import { createTaskSchema } from "../schema/taskSchema"
-import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id"
 import { TaskStatus } from "../types/taskStatus"
 
 import { z } from "zod"
@@ -42,18 +44,13 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { toast } from "@/components/ui/toast"
 
+import { format } from "date-fns";
+
 import axios from "axios"
-import UseProjectId from "@/features/project/hooks/use-project-id"
 
 interface CreateTaskFormProps {
 
     onCancel?: () => void;
-
-    projectOptions: {
-        id: string;
-        name: string,
-        imageUrl: string
-    }[];
 
     memberOptions: {
         id: string;
@@ -63,12 +60,14 @@ interface CreateTaskFormProps {
 
 }
 
-const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskFormProps) => {
+const CreateTaskForm = ({ onCancel, memberOptions }: CreateTaskFormProps) => {
+
+    const { fetchTasks } = useTaskContext()
+
+    const { closeModal } = useCreateTaskModal()
 
     const workspaceId = UseWorkSpaceId()
     const projectId = UseProjectId()
-
-    const router = useRouter()
 
     const form = useForm<z.infer<typeof createTaskSchema>>({
         resolver: zodResolver(createTaskSchema),
@@ -78,6 +77,8 @@ const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskF
             name: "",
             description: "",
             assignedId: "",
+            dueDate: undefined,
+            status: undefined
         },
     })
 
@@ -91,7 +92,7 @@ const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskF
                 description: formData.description,
                 status: formData.status,
                 assignedId: formData.assignedId,
-                dueDate: formData.dueDate
+                dueDate: format(formData.dueDate, "yyyy-MM-dd")
             }
 
 
@@ -105,8 +106,8 @@ const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskF
                 })
 
                 form.reset();
-
-                router.push(`/workspaces/${workspaceId}/projects/${projectId}`);
+                closeModal();
+                await fetchTasks();
 
             }
 

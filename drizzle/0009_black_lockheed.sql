@@ -1,0 +1,1 @@
+ALTER TABLE `tasks` MODIFY COLUMN `dueDate` date NOT NULL;

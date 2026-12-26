@@ -59,8 +59,8 @@ const UpdateProjectForm = ({ onCancel, initialValues }: UpdateProjectFormProps) 
 
     // [funcWithPromise, Dialog] = UseConfirm(title, message, variant)
     const [confirmDelete, DeleteDialog] = UseConfirm(
-        "Delete Workspace",
-        "Are you sure you want to delete this workspace? This action cannot be undone.",
+        "Delete Project",
+        "Are you sure you want to delete this project? This action cannot be undone.",
         "destructive"
     )
 

@@ -1,135 +1,30 @@
 "use client"
 
-import { useEffect, useState } from "react"
-
-import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id";
+import { useTaskContext } from "../context/taskContext";
+import useTaskFilters from "../hooks/use-task-filters";
 import { TaskStatus } from "../types/taskStatus";
 
 import { format } from "date-fns";
 
-import axios from "axios";
-
-import { toast } from "@/components/ui/toast";
 import DatePicker from "@/components/shared/DatePicker";
 import {
     Select,
     SelectContent,
-    SelectGroup,
     SelectItem,
-    SelectLabel,
     SelectSeparator,
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
 import { ListCheckIcon } from "lucide-react";
-import useTaskFilters from "../hooks/use-task-filters";
+
 
 interface DataFiltersProps {
     hideProjectFilter?: boolean
 }
 
-interface projects {
-    projectId: string
-    name: string
-    imageUrl: string
-}
-
-interface members {
-    workspaceMemberId: string
-    userId: string
-    role: string
-    firstName: string
-    lastName: string
-    email: string
-}
-
 const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
 
-    const workspaceId = UseWorkSpaceId();
-
-    const [loading, setLoading] = useState(false)
-    const [projects, setProjects] = useState<projects[]>([])
-    const [members, setMembers] = useState<members[]>([])
-
-    const getAllProjects = async () => {
-
-        setLoading(true)
-
-        try {
-
-            const { data: AllProjects } = await axios.get(`/api/workspaces/${workspaceId}/projects`);
-            setProjects(AllProjects.projects);
-
-        } catch (error) {
-
-            console.error("Error fetching project details:", error);
-            toast.add({
-                type: "Error",
-                description: "Failed to fetch project details. Please try again.",
-            });
-
-        } finally {
-            setLoading(false);
-        }
-
-    }
-
-    const getAllMembers = async () => {
-
-        setLoading(true)
-
-        try {
-
-            const { data: AllMembers } = await axios.get(`/api/workspaces/${workspaceId}/members`);
-            setMembers(AllMembers.workspaceMembers);
-
-        } catch (error) {
-
-            console.error("Error fetching member details:", error);
-            toast.add({
-                type: "Error",
-                description: "Failed to fetch member details. Please try again.",
-            });
-
-        } finally {
-            setLoading(false);
-        }
-
-    }
-
-
-
-    useEffect(() => {
-
-        const fetchData = async () => {
-
-            try {
-
-                await Promise.all([
-                    getAllProjects(),
-                    getAllMembers()
-                ]);
-
-            } catch (error) {
-
-                console.error(error);
-                toast.add({
-                    type: "error",
-                    description: "An error occurred while fetching projects & members Data.",
-                })
-
-            }
-
-        };
-
-        fetchData();
-
-    }, [workspaceId])
-
-    const projectOptions = projects?.map((project) => ({
-        value: project.projectId,
-        label: project.name,
-    }))
+   const { membersLoading, members } = useTaskContext()
 
     const memberOptions = members?.map((member) => ({
         value: member.userId,
@@ -151,7 +46,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
 
     }
 
-    if (loading) {
+    if (membersLoading) {
         return null;
     }
 
