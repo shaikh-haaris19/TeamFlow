@@ -264,7 +264,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ wo
                 description,
                 status,
                 assignedId,
-                dueDate: new Date(dueDate)
+                dueDate
             })
             .where(
                 and(
