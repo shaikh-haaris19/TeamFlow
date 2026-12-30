@@ -89,7 +89,6 @@ export function TaskProvider({
             })
 
             setTasks(data.tasks)
-            console.log("Fetched tasks Details:", data.tasks)
 
         } catch (error) {
             console.error("Error fetching tasks:", error);

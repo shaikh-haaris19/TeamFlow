@@ -163,16 +163,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ work
             conditions.push(like(projectTasks.name, `%${search}%`));
         }
 
-        console.log("Due Date Filter:", dueDate);
-
         if (dueDate) {
             conditions.push(
                 eq(projectTasks.dueDate, dueDate)
             );
         }
-
-
-        console.log("Conditions for querying tasks:", conditions);
 
         // FETCH TASKS WITH ASSOCIATED PROJECT AND ASSIGNEE DETAILS
         const tasks = await db
@@ -187,6 +182,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ work
                 project: {
                     id: workSpaceProjects.id,
                     name: workSpaceProjects.name,
+                    imageUrl: workSpaceProjects.imageUrl,
                 },
 
                 assignee: {

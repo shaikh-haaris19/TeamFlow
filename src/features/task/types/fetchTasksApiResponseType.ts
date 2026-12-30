@@ -12,6 +12,7 @@ export type FetchTaskItemType = {
     project: {
         id: string;
         name: string;
+        imageUrl: string;
     };
 
     assignee: {

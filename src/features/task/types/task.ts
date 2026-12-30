@@ -10,4 +10,7 @@ export type Task = {
     assignedId: string;
     dueDate: string;
     position: number;
+    assignee?: string;
+    ProjectName?: string;
+    ProjectImgUrl?: string | null;
 }

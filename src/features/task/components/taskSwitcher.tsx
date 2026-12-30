@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useQueryState } from 'nuqs'
 import { useTaskContext } from "../context/taskContext"
 
@@ -14,16 +14,80 @@ import { Separator } from "@/components/ui/separator"
 
 import { DataTable } from "./DataTable"
 import { columns } from "./Columns"
+import DataKanban from "./DataKanban";
+
+import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id";
+import UseProjectId from "@/features/project/hooks/use-project-id";
+
+import { toast } from "@/components/ui/toast";
+
+import { TaskStatus } from "../types/taskStatus";
+
+import axios from "axios";
 
 const TaskSwitcher = () => {
 
-    const { tasks, loading, fetchTasks } = useTaskContext()
+    const { tasks: TasksDetails, loading, fetchTasks } = useTaskContext()
+
+    const workspaceId = UseWorkSpaceId();
+    const projectId = UseProjectId();
+
+    // DATA FOR KANBAN VIEW
+    const allTasks = TasksDetails.map((taskItem) => ({
+        ...taskItem.task,
+        assignee: taskItem.assignee.firstName + ' ' + taskItem.assignee.lastName,
+        ProjectName: taskItem.project.name,
+        ProjectImgUrl: taskItem.project.imageUrl ?? null,
+    }))
 
     const { openModal } = useCreateTaskModal()
 
     const [view, setView] = useQueryState('Task-View', {
         defaultValue: 'table',
     })
+
+    const onKanbanChange = useCallback(async (updates: { id: string; status: TaskStatus; position: number }[]) => {
+
+        try {
+
+            const { data } = await axios.post(`/api/workspaces/${workspaceId}/projects/${projectId}/tasks/bulk-updates`, {
+                tasks: updates,
+            })
+
+            if (data.success) {
+
+                toast.add({
+                    type: 'success',
+                    description: data.message,
+                })
+
+                fetchTasks() 
+
+            }
+
+        } catch (error) {
+
+            console.error("Error updating tasks:", error)
+
+            if (axios.isAxiosError(error)) {
+
+                toast.add({
+                    type: 'error',
+                    description: error.response?.data?.error,
+                })
+
+            } else {
+
+                toast.add({
+                    type: 'error',
+                    description: 'An unexpected error occurred while updating tasks.',
+                })
+
+            }
+
+        } 
+
+    }, [])
 
     useEffect(() => {
         fetchTasks()
@@ -75,11 +139,11 @@ const TaskSwitcher = () => {
                         <>
 
                             <TabsContent value="table" className="mt-0">
-                                <DataTable columns={columns} data={tasks} />
+                                <DataTable columns={columns} data={TasksDetails ?? []} />
                             </TabsContent>
 
                             <TabsContent value="kanban" className="mt-0">
-                                Kanban Board
+                                <DataKanban data={allTasks ?? []} onChange={onKanbanChange} />
                             </TabsContent>
 
                             <TabsContent value="calendar" className="mt-0">
