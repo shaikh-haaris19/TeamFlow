@@ -15,6 +15,7 @@ import { Separator } from "@/components/ui/separator"
 import { DataTable } from "./DataTable"
 import { columns } from "./Columns"
 import DataKanban from "./DataKanban";
+import DataCalendar from "./DataCalendar";
 
 import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id";
 import UseProjectId from "@/features/project/hooks/use-project-id";
@@ -147,7 +148,7 @@ const TaskSwitcher = () => {
                             </TabsContent>
 
                             <TabsContent value="calendar" className="mt-0">
-                                Calendar
+                                <DataCalendar data={allTasks ?? []} />
                             </TabsContent>
 
                         </>
