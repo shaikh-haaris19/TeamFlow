@@ -12,7 +12,7 @@ interface CreateTaskFormWrapperProps {
 
 const CreateTaskFormWrapper = ({ onCancel }: CreateTaskFormWrapperProps) => {
 
-    const { membersLoading, memberOptions } = useTaskContext()
+    const { membersLoading, memberOptions, projectOptions } = useTaskContext()
 
     if (membersLoading) {
         return (
@@ -27,6 +27,7 @@ const CreateTaskFormWrapper = ({ onCancel }: CreateTaskFormWrapperProps) => {
     return (
         <CreateTaskForm
             memberOptions={memberOptions}
+            projectOptions={projectOptions}
             onCancel={onCancel}
         />
     )

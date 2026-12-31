@@ -1,6 +1,6 @@
 import { useParams } from "next/navigation"
 
-const UseProjectId = () : string => {
+const useProjectId = () : string => {
 
     const { projectId } = useParams<{ projectId: string }>()
 
@@ -8,4 +8,4 @@ const UseProjectId = () : string => {
 
 }
 
-export default UseProjectId
+export default useProjectId

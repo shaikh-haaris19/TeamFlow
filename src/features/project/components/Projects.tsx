@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
-import UseWorkSpaceId from '@/features/workspace/hooks/use-workspace-id'
-import UseProjectId from '@/features/project/hooks/use-project-id'
+import useWorkSpaceId from '@/features/workspace/hooks/use-workspace-id'
+import useProjectId from '@/features/project/hooks/use-project-id'
 import { useCreateProjectModal } from '@/features/project/hooks/use-create-project-modal'
 
 import ProjectAvatar from './ProjectAvatar'
@@ -26,8 +26,8 @@ const WorkSpaceProjects = () => {
 
     const pathname = usePathname()
 
-    const workspaceId = UseWorkSpaceId()
-    const projectId = UseProjectId()
+    const workspaceId = useWorkSpaceId()
+    const projectId = useProjectId()
 
     const [workspaceProjects, setWorkspaceProjects] = useState<Project[]>([])
     const [loading, setLoading] = useState(true)

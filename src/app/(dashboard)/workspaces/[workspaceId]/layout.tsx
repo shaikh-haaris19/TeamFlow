@@ -3,11 +3,11 @@ import { TaskProvider } from "@/features/task/context/taskProvider";
 import CreateTaskModal from "@/features/task/components/CreateTaskModal";
 import EditTaskModal from "@/features/task/components/EditTaskModal";
 
-interface TaskLayoutProps {
+interface WorkspaceProjectTaskLayoutProps {
     children: React.ReactNode;
 }
 
-async function TaskLayout({ children }: TaskLayoutProps) {
+async function WorkspaceProjectTaskLayout({ children }: WorkspaceProjectTaskLayoutProps) {
 
     return (
         <TaskProvider>
@@ -22,4 +22,4 @@ async function TaskLayout({ children }: TaskLayoutProps) {
 
 }
 
-export default TaskLayout;
+export default  WorkspaceProjectTaskLayout;

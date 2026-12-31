@@ -3,9 +3,10 @@
 import { useTaskContext } from "../context/taskContext";
 import { useCreateTaskModal } from "../hooks/use-create-task-modal";
 import WorkSpaceMemberAvatar from "@/features/member/components/WorkSpaceMemberAvatar"
+import ProjectAvatar from "@/features/project/components/ProjectAvatar";
 
-import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id"
-import UseProjectId from "@/features/project/hooks/use-project-id"
+import useWorkSpaceId from "@/features/workspace/hooks/use-workspace-id"
+import useProjectId from "@/features/project/hooks/use-project-id"
 
 import { createTaskSchema } from "../schema/taskSchema"
 import { TaskStatus } from "../types/taskStatus"
@@ -58,22 +59,28 @@ interface CreateTaskFormProps {
         userId: string;
     }[];
 
+    projectOptions: {
+        projectId: string;
+        name: string;
+        imageUrl: string | undefined | null;
+    }[];
+
 }
 
-const CreateTaskForm = ({ onCancel, memberOptions }: CreateTaskFormProps) => {
+const CreateTaskForm = ({ onCancel, memberOptions, projectOptions }: CreateTaskFormProps) => {
 
     const { fetchTasks } = useTaskContext()
 
     const { closeModal } = useCreateTaskModal()
 
-    const workspaceId = UseWorkSpaceId()
-    const projectId = UseProjectId()
+    const workspaceId = useWorkSpaceId()
+    const projectId = useProjectId()
 
     const form = useForm<z.infer<typeof createTaskSchema>>({
         resolver: zodResolver(createTaskSchema),
         defaultValues: {
             workspaceId,
-            projectId,
+            projectId: projectId,
             name: "",
             description: "",
             assignedId: "",
@@ -96,7 +103,7 @@ const CreateTaskForm = ({ onCancel, memberOptions }: CreateTaskFormProps) => {
             }
 
 
-            const { data } = await axios.post(`/api/workspaces/${workspaceId}/projects/${projectId}/tasks`, reqBody);
+            const { data } = await axios.post(`/api/workspaces/${workspaceId}/projects/${formData.projectId}/tasks`, reqBody);
 
             if (data.success) {
 
@@ -238,6 +245,50 @@ const CreateTaskForm = ({ onCancel, memberOptions }: CreateTaskFormProps) => {
                                                         <div className="flex items-center gap-x-2">
                                                             <WorkSpaceMemberAvatar className="size-6" name={member.name} />
                                                             {member.name}
+                                                        </div>
+                                                    </SelectItem>
+                                                ))
+                                            }
+                                        </SelectContent>
+
+                                    </Select>
+
+                                    {fieldState.invalid && <FieldError className="pl-1" errors={[fieldState.error]} />}
+                                </Field>
+                            )}
+                        />
+
+
+                        {/* TASK PROJECT */}
+                        <Controller
+                            name="projectId"
+                            control={form.control}
+                            render={({ field, fieldState }) => (
+                                <Field data-invalid={fieldState.invalid}>
+                                    <FieldLabel htmlFor={field.name} className="text-sm pl-1 font-semibold">
+                                        Task Project
+                                    </FieldLabel>
+
+                                    <Select
+                                        value={field.value}
+                                        onValueChange={(value) => field.onChange(value)}
+                                    >
+
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Select a Project">
+                                                {projectOptions.find(
+                                                    (project) => project.projectId === field.value
+                                                )?.name}
+                                            </SelectValue>
+                                        </SelectTrigger>
+
+                                        <SelectContent>
+                                            {
+                                                projectOptions.map((project) => (
+                                                    <SelectItem key={project.projectId} value={project.projectId}>
+                                                        <div className="flex items-center gap-x-2">
+                                                            <ProjectAvatar className="size-6" name={project.name} imageUrl={project.imageUrl} />
+                                                            {project.name}
                                                         </div>
                                                     </SelectItem>
                                                 ))

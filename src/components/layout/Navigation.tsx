@@ -20,7 +20,7 @@ const NavigationRoutes = [
     },
     {
         label: 'My Tasks',
-        href: '/tasks',
+        href: '/my-tasks',
         icon: GoCheckCircle,
         activeIcon: GoCheckCircleFill,
     },

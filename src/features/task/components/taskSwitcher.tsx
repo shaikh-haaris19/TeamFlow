@@ -17,8 +17,8 @@ import { columns } from "./Columns"
 import DataKanban from "./DataKanban";
 import DataCalendar from "./DataCalendar";
 
-import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id";
-import UseProjectId from "@/features/project/hooks/use-project-id";
+import useWorkSpaceId from "@/features/workspace/hooks/use-workspace-id";
+import useProjectId from "@/features/project/hooks/use-project-id";
 
 import { toast } from "@/components/ui/toast";
 
@@ -26,12 +26,16 @@ import { TaskStatus } from "../types/taskStatus";
 
 import axios from "axios";
 
-const TaskSwitcher = () => {
+interface TaskSwitcherProps {
+    hideProjectFilter?: boolean;
+}
+
+const TaskSwitcher = ({ hideProjectFilter }: TaskSwitcherProps) => {
 
     const { tasks: TasksDetails, loading, fetchTasks } = useTaskContext()
 
-    const workspaceId = UseWorkSpaceId();
-    const projectId = UseProjectId();
+    const workspaceId = useWorkSpaceId();
+    const projectId = useProjectId();
 
     // DATA FOR KANBAN VIEW
     const allTasks = TasksDetails.map((taskItem) => ({
@@ -126,7 +130,7 @@ const TaskSwitcher = () => {
 
                 <Separator className="my-4" />
 
-                <DataFilters />
+                <DataFilters hideProjectFilter={hideProjectFilter} />
 
                 <Separator className="my-4" />
 

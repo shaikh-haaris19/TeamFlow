@@ -91,7 +91,11 @@ const TaskActions = ({ id, workspaceId, projectId }: TaskActionsProps) => {
 
     }
 
-    const onOpenTaskDetails = () => {
+    const onTaskDetails = () => {
+        router.push(`/workspaces/${workspaceId}/projects/${projectId}/tasks/${id}`)
+    }
+
+    const onEditTask = () => {
         router.push(`/workspaces/${workspaceId}/projects/${projectId}?edit-task=${id}`)
     }
 
@@ -110,14 +114,14 @@ const TaskActions = ({ id, workspaceId, projectId }: TaskActionsProps) => {
 
                 <DropdownMenuContent align="end" className="w-48">
 
-                    <DropdownMenuItem onClick={onOpenTaskDetails} disabled={false} className="font-medium p-2.5">
+                    <DropdownMenuItem onClick={onTaskDetails} disabled={false} className="font-medium p-2.5">
 
                         <ExternalLinkIcon className="size-4 mr-2 stroke-2" />
                         Task Details
 
                     </DropdownMenuItem>
 
-                    <DropdownMenuItem onClick={() => { }} disabled={false} className="font-medium p-2.5">
+                    <DropdownMenuItem onClick={onEditTask} disabled={false} className="font-medium p-2.5">
 
                         <PencilIcon className="size-4 mr-2 stroke-2" />
                         Edit Task

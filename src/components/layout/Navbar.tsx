@@ -1,9 +1,24 @@
-import { UserButton } from '@clerk/nextjs';
+"use client";
 
-import MobileSideBar from '@/components/layout/MobileSideBar';
+import { useEffect, useState } from 'react';
+
+import { UserButton } from '@clerk/nextjs';
 import { Skeleton } from '@/components/ui/skeleton';
 
+import MobileSideBar from '@/components/layout/MobileSideBar';
+
 const Navbar = () => {
+
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    if (!isMounted) {
+        return <Skeleton className="size-10 rounded-full" />;
+    }
+
     return (
         <nav className="flex items-center justify-between pt-4 px-6">
 
@@ -15,9 +30,6 @@ const Navbar = () => {
             <MobileSideBar />
 
             <UserButton
-                fallback={
-                    <Skeleton className="size-10 rounded-full" />
-                }
                 appearance={{
                     elements: {
                         userButtonAvatarBox: { width: 40, height: 40 },

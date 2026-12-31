@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id";
+import useWorkSpaceId from "@/features/workspace/hooks/use-workspace-id";
 import WorkSpaceMemberAvatar from "./WorkSpaceMemberAvatar";
 import { UseConfirm } from "@/hooks/use-confirm";
 
@@ -38,7 +38,7 @@ interface WorkSpaceMember {
 
 const WorkSpaceMembersList = () => {
 
-  const workspaceId = UseWorkSpaceId();
+  const workspaceId = useWorkSpaceId();
 
   const [members, setMembers] = useState<WorkSpaceMember[]>([]);
   const [isLoading, setIsLoading] = useState(true);

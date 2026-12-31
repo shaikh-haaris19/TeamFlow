@@ -1,8 +1,8 @@
 import db from "@/db/connectDB";
 
-import { projectTasks } from "@/db/schema/allSchemas";
+import { projectTasks, users, workSpaceProjects, workSpaces } from "@/db/schema/allSchemas";
 
-import { eq, and } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 
 import { getClerkId } from "@/lib/auth";
 import getRole from "@/lib/getRole";
@@ -85,12 +85,39 @@ export async function GET(
 
         // GET THE TASK OF THE SPECIFIED PROJECT
         const [task] = await db
-            .select()
+            .select({
+                id: projectTasks.id,
+                name: projectTasks.name,
+                description: projectTasks.description,
+                status: projectTasks.status,
+                assignedId: projectTasks.assignedId,
+                dueDate: projectTasks.dueDate,
+                projectId: projectTasks.projectId,
+                workspaceId: projectTasks.workspaceId,
+                ProjectName: workSpaceProjects.name,
+                ProjectImgUrl: workSpaceProjects.imageUrl,
+                assignee: sql<string>`
+                    CONCAT(${users.firstName}, ' ', ${users.lastName})
+                `,
+            })
             .from(projectTasks)
+            .leftJoin(
+                workSpaceProjects,
+                eq(projectTasks.projectId, workSpaceProjects.id)
+            )
+            .leftJoin(
+                workSpaces,
+                eq(projectTasks.workspaceId, workSpaces.workspaceId)
+            )
+            .leftJoin(
+                users,
+                eq(projectTasks.assignedId, users.clerkId)
+            )
             .where(
                 and(
                     eq(projectTasks.id, taskId),
                     eq(projectTasks.projectId, projectId),
+                    eq(projectTasks.workspaceId, workspaceId),
                 )
             );
 

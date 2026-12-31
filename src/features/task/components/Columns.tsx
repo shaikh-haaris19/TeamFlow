@@ -29,6 +29,15 @@ export const columns = columnHelper.columns([
         }
     }),
 
+    columnHelper.accessor("project.name", {
+        header: "Project",
+        cell: ({ row }) => {
+            const name = row.original.project.name
+
+            return <p className="line-clamp-1">{name}</p>
+        }
+    }),
+
     columnHelper.accessor("assignee", {
         header: "Assignee",
         cell: ({ row }) => {

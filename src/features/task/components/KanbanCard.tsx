@@ -35,7 +35,7 @@ const KanbanCard = ({ task }: KanbanCardProps) => {
       </div>
 
       <div className="flex items-center gap-x-2 ml-2">
-        <ProjectAvatar name={task.ProjectName!} imageUrl={task.ProjectImgUrl ?? 'NA'} className="text-xs" />
+        <ProjectAvatar name={task.ProjectName!} imageUrl={task.ProjectImgUrl ?? undefined} className="text-xs" />
         <span className="text-xs font-medium">{task.ProjectName!}</span>
       </div>
 

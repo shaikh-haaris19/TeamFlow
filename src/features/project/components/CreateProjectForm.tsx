@@ -3,7 +3,7 @@ import Image from "next/image"
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 
-import UseWorkSpaceId from "@/features/workspace/hooks/use-workspace-id"
+import useWorkSpaceId from "@/features/workspace/hooks/use-workspace-id"
 import { CreateProjectSchema } from "../schema/projectSchema"
 
 import { z } from "zod"
@@ -49,7 +49,7 @@ const CreateProjectForm = ({ onCancel }: CreateProjectFormProps) => {
     const inputRef = useRef<HTMLInputElement>(null)
     const [isUploading, setIsUploading] = useState(false)
 
-    const workspaceId = UseWorkSpaceId()
+    const workspaceId = useWorkSpaceId()
 
     const form = useForm<z.infer<typeof CreateProjectSchema>>({
         resolver: zodResolver(CreateProjectSchema),

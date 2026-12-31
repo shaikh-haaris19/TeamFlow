@@ -58,7 +58,7 @@ const WorkSpaceProject = async ({
 
       </div>
 
-      <TaskSwitcher />
+      <TaskSwitcher hideProjectFilter={true} />
 
     </div>
   )

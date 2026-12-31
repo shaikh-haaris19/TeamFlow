@@ -1,7 +1,7 @@
 import React from 'react'
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
-import UseWorkSpaceId from '@/features/workspace/hooks/use-workspace-id';
+import useWorkSpaceId from '@/features/workspace/hooks/use-workspace-id';
 import WorkSpaceMemberAvatar from '@/features/member/components/WorkSpaceMemberAvatar';
 
 import { cn } from '@/lib/utils';
@@ -26,7 +26,7 @@ const statusColors: Record<TaskStatus, string> = {
 const EventCard = ({ id, title, assignee, status }: EventCardProps) => {
 
     const router = useRouter();
-    const workspaceId = UseWorkSpaceId();
+    const workspaceId = useWorkSpaceId();
 
     const onClick = (e : React.MouseEvent<HTMLDivElement>) => {
 

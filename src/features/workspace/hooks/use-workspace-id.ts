@@ -1,6 +1,6 @@
 import { useParams } from "next/navigation"
 
-const UseWorkSpaceId = () : string => {
+const useWorkSpaceId = () : string => {
 
     const { workspaceId } = useParams<{ workspaceId: string }>()
 
@@ -8,4 +8,4 @@ const UseWorkSpaceId = () : string => {
 
 }
 
-export default UseWorkSpaceId
+export default useWorkSpaceId

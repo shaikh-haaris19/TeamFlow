@@ -15,7 +15,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-import { ListCheckIcon } from "lucide-react";
+import { ListCheckIcon, User, Folder } from "lucide-react";
 
 
 interface DataFiltersProps {
@@ -24,21 +24,27 @@ interface DataFiltersProps {
 
 const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
 
-   const { membersLoading, members } = useTaskContext()
+    const { membersLoading, projectsLoading, members, projects } = useTaskContext()
 
     const memberOptions = members?.map((member) => ({
         value: member.userId,
         label: member.firstName + " " + member.lastName,
     }))
 
+    const projectOptions = projects?.map((project) => ({
+        value: project.projectId,
+        label: project.name,
+    }))
+
     const [{
         assigneeId,
         status,
         search,
-        dueDate
+        dueDate,
+        projectId
     }, setFilters] = useTaskFilters()
 
-    const onFilterChange = (key: "assigneeId" | "status" | "search" | "dueDate", value: string) => {
+    const onFilterChange = (key: "assigneeId" | "status" | "search" | "dueDate" | "projectId", value: string) => {
 
         setFilters({
             [key]: value === "all" ? null : value
@@ -46,7 +52,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
 
     }
 
-    if (membersLoading) {
+    if (membersLoading || projectsLoading) {
         return null;
     }
 
@@ -55,7 +61,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
 
             {/* Status Filter */}
             <Select
-                value={status ?? "all"}
+                value={status ?? "all statuses"}
                 onValueChange={(value) => {
                     onFilterChange("status", value ?? "all");
                 }}
@@ -87,7 +93,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
 
             {/* Assignee Filter */}
             <Select
-                value={assigneeId ?? "all"}
+                value={assigneeId ?? "all assignees"}
                 onValueChange={(value) => {
                     onFilterChange("assigneeId", value ?? "all");
                 }}
@@ -95,7 +101,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
                 <SelectTrigger className="w-full lg:w-auto h-8">
 
                     <div className="flex items-center pr-2">
-                        <ListCheckIcon className="size-4 mr-2" />
+                        <User className="size-4 mr-2" />
                         <SelectValue placeholder="All Assignees">
                             {assigneeId && memberOptions.find((member) => member.value === assigneeId)?.label}
                         </SelectValue>
@@ -121,6 +127,46 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
 
             </Select>
 
+            {/* Project Filter */}
+            {!hideProjectFilter && (
+
+                <Select
+                    value={projectId ?? "all projects"}
+                    onValueChange={(value) => {
+                        onFilterChange("projectId", value ?? "all");
+                    }}
+                >
+                    <SelectTrigger className="w-full lg:w-auto h-8">
+
+                        <div className="flex items-center pr-2">
+                            <Folder className="size-4 mr-2" />
+                            <SelectValue placeholder="All Projects">
+                                {projectId && projectOptions.find((project) => project.value === projectId)?.label}
+                            </SelectValue>
+                        </div>
+
+                    </SelectTrigger>
+
+                    <SelectContent className="w-full lg:w-auto">
+
+                        <SelectItem value="all">All Projects</SelectItem>
+
+                        <SelectSeparator />
+
+                        {
+                            projectOptions.map((project) => (
+                                <SelectItem key={project.value} value={project.value}>
+                                    {project.label}
+                                </SelectItem>
+                            ))
+                        }
+
+                    </SelectContent>
+
+                </Select>
+
+            )}
+
             {/* Due Date Filter */}
             <DatePicker
                 placeholder="All Due Dates"
@@ -132,7 +178,7 @@ const DataFilters = ({ hideProjectFilter }: DataFiltersProps) => {
             />
 
 
-        </div>
+        </div >
     )
 
 }
