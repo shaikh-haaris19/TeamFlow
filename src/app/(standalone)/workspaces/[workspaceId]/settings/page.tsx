@@ -1,13 +1,10 @@
 
 import { getClerkId } from "@/lib/auth";
 
-import db from "@/db/connectDB";
-import { workSpaces } from "@/db/schema/allSchemas";
-import { eq } from "drizzle-orm";
+import { getWorkSpaceDetails } from "@/features/workspace/queries/getWorkSpaceDetails";
+import WorkSpaceIdSettingsClientPage from "./client";
 
-import UpdateWorkSpaceForm from "@/features/workspace/components/UpdateWorkspaceForm";
-
-import { redirect } from "next/navigation";
+import PageError from "@/components/PageError";
 
 interface WorkSpaceIdSettingsPageProps {
   params: Promise<{ workspaceId: string }>;
@@ -18,29 +15,18 @@ const WorkSpaceIdSettingsPage = async ({ params }: WorkSpaceIdSettingsPageProps)
   const userId = await getClerkId();
   const { workspaceId } = await params;
 
-  const [workspace] = await db
-    .select()
-    .from(workSpaces)
-    .where(eq(workSpaces.workspaceId, workspaceId));
+  const workspaceDetails = await getWorkSpaceDetails({ workspaceId });
 
-  if (!workspace) {
-    redirect(`workspaces/${workspaceId}`);
+  if (!workspaceDetails) {
+    return <PageError message="Workspace not found." />
   }
 
-  return (
-    <div className="w-full lg:max-w-xl">
-      <UpdateWorkSpaceForm
+  if (workspaceDetails.workSpaceOwnerId !== userId) {
+    return <PageError message="You are not authorized to access this workspace settings." />
+  }
 
-        initialValues={{
-          workspaceId,
-          name: workspace.name,
-          imageUrl: workspace.imageUrl || undefined,
-          inviteCode: workspace.inviteCode,
-        }}
+  return <WorkSpaceIdSettingsClientPage initialValues={workspaceDetails} />
 
-      />
-    </div>
-  )
 }
 
 export default WorkSpaceIdSettingsPage;

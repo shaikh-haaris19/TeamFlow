@@ -26,6 +26,7 @@ export const getWorkSpaceDetails = async ({ workspaceId }: { workspaceId: string
     return {
         workspaceId: workspace.workspaceId,
         workspaceName: workspace.name,
+        imageUrl: workspace.imageUrl || undefined,
         workspaceInviteCode: workspace.inviteCode,
         workSpaceOwnerId: workspace.workspaceOwnerId,
     };

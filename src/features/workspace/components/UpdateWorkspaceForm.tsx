@@ -100,10 +100,8 @@ const UpdateWorkSpaceForm = ({ onCancel, initialValues }: UpdateWorkSpaceFormPro
                     description: data.message || "Workspace updated successfully.",
                 })
 
-                form.reset();
-
-                // REDIRECT TO THE NEWLY CREATED WORKSPACE PAGE
-                router.push(`/workspaces/${data.workspaceId}`);
+                // REFRESH THE PAGE TO REFLECT THE UPDATED WORKSPACE DETAILS
+                router.refresh();
 
             }
 

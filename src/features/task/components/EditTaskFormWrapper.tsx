@@ -1,19 +1,15 @@
 "use client"
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useTaskContext } from '../context/taskContext'
 
 import useWorkSpaceId from '@/features/workspace/hooks/use-workspace-id'
 import useProjectId from '@/features/project/hooks/use-project-id'
 
 import EditTaskForm from './EditTaskForm'
-import { Task } from '../types/task'
 
 import { Card, CardContent } from '@/components/ui/card'
 import { Loader } from 'lucide-react'
-import { toast } from '@/components/ui/toast'
-
-import axios from 'axios'
 
 interface CreateTaskFormWrapperProps {
     onCancel: () => void
@@ -25,46 +21,15 @@ const CreateTaskFormWrapper = ({ onCancel, taskId }: CreateTaskFormWrapperProps)
     const workspaceId = useWorkSpaceId()
     const projectId = useProjectId()
 
-    const { memberOptions } = useTaskContext()
-
-    const [taskDetails, setTaskDetails] = useState<Task | null>(null);
-    const [loading, setLoading] = useState(false)
-
-    const fetchTaskDetails = async (taskId: string) => {
-
-        setLoading(true)
-
-        try {
-
-            const { data } = await axios.get(`/api/workspaces/${workspaceId}/projects/${projectId}/tasks/${taskId}`);
-
-            if (data.success) {
-                setTaskDetails(data.taskDetails);
-            }
-
-        } catch (error) {
-
-            console.error("Error fetching task details:", error);
-            toast.add({
-                type: "error",
-                description: "An error occurred while fetching task details.",
-            });
-
-        } finally {
-            setLoading(false);
-        }
-
-    }
+    const { memberOptions, fetchTaskDetails, taskLoading, taskDetails } = useTaskContext()
 
     useEffect(() => {
 
-        if (taskId) {
-            fetchTaskDetails(taskId);
-        }
+        fetchTaskDetails(workspaceId, projectId, taskId)
 
-    }, [taskId]);
+    }, [])
 
-    if (loading) {
+    if (taskLoading) {
         return (
             <Card className="w-full h-178 border-none shadow-none">
                 <CardContent className="flex items-center justify-center h-full">
@@ -79,7 +44,9 @@ const CreateTaskFormWrapper = ({ onCancel, taskId }: CreateTaskFormWrapperProps)
         taskDetails && (
 
             <EditTaskForm
+
                 onCancel={onCancel}
+
                 initialValues={{
                     taskId: taskId,
                     name: taskDetails.name,
@@ -90,9 +57,11 @@ const CreateTaskFormWrapper = ({ onCancel, taskId }: CreateTaskFormWrapperProps)
                     assignedId: taskDetails.assignedId,
                     dueDate: taskDetails.dueDate
                 }}
+
                 memberOptions={memberOptions}
+
             />
-            
+
         )
 
     )

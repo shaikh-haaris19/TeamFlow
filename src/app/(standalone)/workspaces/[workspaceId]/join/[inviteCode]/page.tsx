@@ -1,7 +1,8 @@
 import { getClerkId } from '@/lib/auth'
 import { getWorkSpaceDetails } from '@/features/workspace/queries/getWorkSpaceDetails';
 
-import JoinWorkspaceForm from '@/features/workspace/components/JoinWorkspaceForm';
+import WorkSpaceJoinClientPage from './client';
+import PageError from '@/components/PageError';
 
 interface WorkSpaceJoinPageProps {
     params: Promise<{ workspaceId: string }>;
@@ -14,18 +15,19 @@ const WorkSpaceJoinPage = async ({ params }: WorkSpaceJoinPageProps) => {
 
     const workspace = await getWorkSpaceDetails({ workspaceId });
 
+    if (!workspace) {
+        return <PageError message="Workspace not found." />
+    }
 
-    return (
-        <div className="w-full lg:max-w-xl">
-            <JoinWorkspaceForm initialValues={
-                {
-                    workspaceId: workspace.workspaceId,
-                    workspaceName: workspace.workspaceName,
-                    workspaceInviteCode: workspace.workspaceInviteCode
-                }
-            } />
-        </div>
-    )
+    return <WorkSpaceJoinClientPage
+        initialValues={{
+            workspaceId: workspace.workspaceId,
+            workspaceName: workspace.workspaceName,
+            imageUrl: workspace.imageUrl,
+            workspaceInviteCode: workspace.workspaceInviteCode,
+            workSpaceOwnerId: workspace.workSpaceOwnerId
+        }}
+    />
 }
 
 export default WorkSpaceJoinPage

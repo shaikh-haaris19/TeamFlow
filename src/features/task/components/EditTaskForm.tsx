@@ -70,8 +70,8 @@ const EditTaskForm = ({ onCancel, initialValues, memberOptions }: UpdateProjectF
 
     const router = useRouter()
 
-    const { fetchTaskDetails } = useTaskContext()
     const { closeModal } = useEditTaskModal()
+    const { fetchTasks } = useTaskContext()
 
     const [loading, setLoading] = useState(false)
 
@@ -114,8 +114,7 @@ const EditTaskForm = ({ onCancel, initialValues, memberOptions }: UpdateProjectF
                 })
 
                 closeModal()
-                await fetchTaskDetails(initialValues.workspaceId, initialValues.projectId, initialValues.taskId)
-                await fetchTaskDetails(initialValues.workspaceId, initialValues.projectId, initialValues.taskId)
+                fetchTasks()
 
             }
 

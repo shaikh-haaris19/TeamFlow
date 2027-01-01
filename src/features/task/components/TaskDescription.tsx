@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react";
+import { useTaskContext } from "../context/taskContext";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +20,8 @@ interface TaskDescriptionProps {
 }
 
 const TaskDescription = ({ taskDetails }: TaskDescriptionProps) => {
+
+    const { fetchTaskDetails } = useTaskContext()
 
     const [isEditing, setIsEditing] = useState(false);
     const [description, setDescription] = useState(taskDetails.description || "");
@@ -40,6 +43,8 @@ const TaskDescription = ({ taskDetails }: TaskDescriptionProps) => {
                     type: "success",
                     description: "Task description updated successfully.",
                 });
+
+                fetchTaskDetails(taskDetails.workspaceId, taskDetails.projectId, taskDetails.id)
 
             }
 

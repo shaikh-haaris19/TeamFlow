@@ -74,8 +74,6 @@ const CreateWorkspaceForm = ({ onCancel }: CreateWorkspaceFormProps) => {
                     description: data.message || "Workspace created successfully.",
                 })
 
-                form.reset();
-
                 // REDIRECT TO THE NEWLY CREATED WORKSPACE PAGE
                 router.push(`/workspaces/${data.workspaceId}`);
 

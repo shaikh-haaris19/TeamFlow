@@ -1,8 +1,9 @@
 
 import { getClerkId } from "@/lib/auth";
-
 import { getProjectDetails } from "@/features/project/queries/getProjectDetails";
-import UpdateProjectForm from "@/features/project/components/UpdateProjectForm";
+
+import ProjectIdSettingsClientPage from "./client";
+import PageError from "@/components/PageError";
 
 interface WorkSpaceIdSettingsPageProps {
   params: Promise<{ workspaceId: string, projectId: string }>;
@@ -15,20 +16,11 @@ const WorkSpaceProjectSettingsPage = async ({ params }: WorkSpaceIdSettingsPageP
 
   const initialValues = await getProjectDetails({ projectId });
 
-  return (
-    <div className="w-full lg:max-w-xl">
-      <UpdateProjectForm
+  if (!initialValues) {
+    return <PageError message="Project not found" />
+  }
 
-        initialValues={{
-          workspaceId,
-          projectId,
-          name: initialValues.projectName,
-          imageUrl: initialValues.projectImageUrl || undefined,
-        }}
-
-      />
-    </div>
-  )
+  return <ProjectIdSettingsClientPage workspaceId={workspaceId} projectId={projectId} initialValues={initialValues} />
 }
 
 export default WorkSpaceProjectSettingsPage;
