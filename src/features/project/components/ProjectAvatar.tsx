@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 interface WorkSpaceProjectAvatarProps {
     name: string;
-    imageUrl?: string | undefined;
+    imageUrl?: string | null;
     className?: string;
 }
 
