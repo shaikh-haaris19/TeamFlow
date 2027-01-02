@@ -78,7 +78,7 @@ const WorkSpaceProjects = () => {
 
                                     <div className={`flex items-center gap-3 p-3 rounded-md hover:opacity-75 hover:shadow-sm transition cursor-pointer text-neutral-500 ${isActive ? "bg-white shadow-sm hover:opacity-100 text-primary" : ""}`}>
 
-                                        <ProjectAvatar name={project.name} imageUrl={project.imageUrl} />
+                                        <ProjectAvatar name={project.name} imageUrl={project.imageUrl ?? undefined} />
                                         <span className="truncate text-sm">{project.name}</span>
 
                                     </div>
