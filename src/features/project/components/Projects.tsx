@@ -10,13 +10,7 @@ import ProjectAvatar from './ProjectAvatar'
 
 import { RiAddCircleFill } from 'react-icons/ri'
 import { Skeleton } from "@/components/ui/skeleton"
-
-
-interface Project {
-    projectId: string;
-    name: string;
-    imageUrl?: string;
-}
+import { Project } from '../types/project'
 
 
 const WorkSpaceProjects = () => {
