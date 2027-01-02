@@ -17,25 +17,25 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
 
     return (
         <div className="min-h-screen">
-            <NuqsAdapter>
-                <TaskProvider>
+            <Suspense fallback={null}>
+                <NuqsAdapter>
+                    <TaskProvider>
 
-                    {/*
-                    WHY SUSPENSE?
-                    WORKSPACESWITCHER AND CREATEWORKSPACEMODAL USE USEQUERYSTATE() FROM NUQS,
-                    WHICH INTERNALLY USES USESEARCHPARAMS() TO ACCESS URL QUERY PARAMETERS.
+                        {/*
+                            WHY SUSPENSE?
+                            WORKSPACESWITCHER AND CREATEWORKSPACEMODAL USE USEQUERYSTATE() FROM NUQS,
+                            WHICH INTERNALLY USES USESEARCHPARAMS() TO ACCESS URL QUERY PARAMETERS.
 
-                    DURING STATIC PRERENDERING (BUILD TIME), THE ACTUAL URL QUERY PARAMETERS
-                    ARE NOT AVAILABLE.
+                            DURING STATIC PRERENDERING (BUILD TIME), THE ACTUAL URL QUERY PARAMETERS
+                            ARE NOT AVAILABLE.
 
-                    SUSPENSE ALLOWS NEXT.JS TO PRERENDER THE REST OF THE PAGE WHILE USING
-                    THE FALLBACK FOR THE AFFECTED COMPONENTS.
+                            SUSPENSE ALLOWS NEXT.JS TO PRERENDER THE REST OF THE PAGE WHILE USING
+                            THE FALLBACK FOR THE AFFECTED COMPONENTS.
 
-                    WHEN THE USER VISITS THE PAGE, THE AFFECTED COMPONENTS ARE RENDERED
-                    IN THE BROWSER USING THE ACTUAL URL QUERY PARAMETERS.
-                */}
+                            WHEN THE USER VISITS THE PAGE, THE AFFECTED COMPONENTS ARE RENDERED
+                            IN THE BROWSER USING THE ACTUAL URL QUERY PARAMETERS.
+                        */}
 
-                    <Suspense fallback={null}>
 
                         <CreateWorkSpaceModal />
                         <CreateProjectModal />
@@ -55,9 +55,9 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
                             </main>
                         </div>
 
-                    </Suspense>
-                </TaskProvider>
-            </NuqsAdapter>
+                    </TaskProvider>
+                </NuqsAdapter>
+            </Suspense>
         </div>
     );
 
