@@ -1,19 +1,16 @@
 'use client'
-import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useTaskContext } from '@/features/task/context/taskContext'
 
 import useWorkSpaceId from '@/features/workspace/hooks/use-workspace-id'
-import useProjectId from '@/features/project/hooks/use-project-id'
 import { useCreateProjectModal } from '@/features/project/hooks/use-create-project-modal'
 
 import ProjectAvatar from './ProjectAvatar'
 
 import { RiAddCircleFill } from 'react-icons/ri'
-import { toast } from '@/components/ui/toast'
 import { Skeleton } from "@/components/ui/skeleton"
 
-import axios from 'axios'
 
 interface Project {
     projectId: string;
@@ -27,45 +24,14 @@ const WorkSpaceProjects = () => {
     const pathname = usePathname()
 
     const workspaceId = useWorkSpaceId()
-    const projectId = useProjectId()
-
-    const [workspaceProjects, setWorkspaceProjects] = useState<Project[]>([])
-    const [loading, setLoading] = useState(true)
+    
+    const { projects: workspaceProjects, projectsLoading } = useTaskContext()
 
     const { openModal } = useCreateProjectModal()
 
-    const fetchWorkspaceProjects = async () => {
-
-        setLoading(true)
-
-        try {
-
-            const { data } = await axios.get(`/api/workspaces/${workspaceId}/projects`)
-            setWorkspaceProjects(data.projects)
-
-        } catch (error) {
-
-            console.error("Error fetching workspace projects:", error);
-            toast.add({
-                type: "error",
-                description: "An error occurred while fetching the workspace projects.",
-            })
-
-        } finally {
-            setLoading(false)
-        }
-
-    }
-
-    useEffect(() => {
-
-        fetchWorkspaceProjects()
-
-    }, [workspaceId, projectId])
-
     return (
 
-        loading ? (
+        projectsLoading ? (
             <div className="flex flex-col gap-y-2">
 
                 {/* HEADER */}

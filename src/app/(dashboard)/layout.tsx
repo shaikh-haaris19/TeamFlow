@@ -5,7 +5,9 @@ import Navbar from "@/components/layout/Navbar";
 import SideBar from "@/components/layout/SideBar";
 
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { TaskProvider } from "@/features/task/context/taskProvider";
 import { Suspense } from "react";
+import CreateTaskModal from "@/features/task/components/CreateTaskModal";
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
@@ -16,8 +18,9 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
     return (
         <div className="min-h-screen">
             <NuqsAdapter>
+                <TaskProvider>
 
-                {/*
+                    {/*
                     WHY SUSPENSE?
                     WORKSPACESWITCHER AND CREATEWORKSPACEMODAL USE USEQUERYSTATE() FROM NUQS,
                     WHICH INTERNALLY USES USESEARCHPARAMS() TO ACCESS URL QUERY PARAMETERS.
@@ -32,26 +35,28 @@ async function DashboardLayout({ children }: DashboardLayoutProps) {
                     IN THE BROWSER USING THE ACTUAL URL QUERY PARAMETERS.
                 */}
 
-                <Suspense fallback={null}>
+                    <Suspense fallback={null}>
 
-                    <CreateWorkSpaceModal />
-                    <CreateProjectModal />
+                        <CreateWorkSpaceModal />
+                        <CreateProjectModal />
+                        <CreateTaskModal />
 
 
-                    <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">
-                        <SideBar />
-                    </div>
+                        <div className="fixed left-0 top-0 hidden h-full w-66 lg:block">
+                            <SideBar />
+                        </div>
 
-                    <div className="lg:pl-66 max-w-screen-2xl mx-auto">
+                        <div className="lg:pl-66 max-w-screen-2xl mx-auto">
 
-                        <Navbar />
+                            <Navbar />
 
-                        <main className="mx-auto flex min-h-screen max-w-screen-2xl flex-col px-6 py-8">
-                            {children}
-                        </main>
-                    </div>
+                            <main className="mx-auto flex min-h-screen max-w-screen-2xl flex-col px-6 py-8">
+                                {children}
+                            </main>
+                        </div>
 
-                </Suspense>
+                    </Suspense>
+                </TaskProvider>
             </NuqsAdapter>
         </div>
     );

@@ -7,10 +7,12 @@ import useWorkspaceId from "@/features/workspace/hooks/use-workspace-id";
 import useProjectId from "@/features/project/hooks/use-project-id";
 
 import useTaskFilters from "../hooks/use-task-filters";
+
 import { FetchTaskItemType, FetchTasksApiResponseType } from "../types/fetchTasksApiResponseType";
 import { Member } from "@/features/member/types/member";
 import { Project } from "@/features/project/types/project";
 import { Task } from "@/features/task/types/task";
+import { ProjectAnalyticsResponseType } from "@/features/project/types/projectAnalyticsResponseType";
 
 import { toast } from "@/components/ui/toast";
 
@@ -30,7 +32,7 @@ export function TaskProvider({
     const [membersLoading, setMembersLoading] = useState(false);
     const [members, setMembers] = useState<Member[]>([])
 
-    const [projectsLoading, setProjectsLoading] = useState(false);
+    const [projectsLoading, setProjectsLoading] = useState(true);
     const [projects, setProjects] = useState<Project[]>([])
 
     const [tasks, setTasks] = useState<FetchTaskItemType[]>([]);
@@ -38,15 +40,9 @@ export function TaskProvider({
 
     const [taskDetails, setTaskDetails] = useState<Task | null>(null);
     const [taskLoading, setTaskLoading] = useState(false);
-
-    const [{
-        assigneeId,
-        status,
-        search,
-        dueDate,
-        projectId: ProjectIdFilter
-    }] = useTaskFilters()
-
+    
+    const [isFetchingAnalytics, setIsFetchingAnalytics] = useState(false);
+    const [projectAnalytics, setProjectAnalytics] = useState<ProjectAnalyticsResponseType['data'] | null>(null);
 
 
     // FETCH ALL MEMBERS
@@ -112,6 +108,14 @@ export function TaskProvider({
         name: project.name,
         imageUrl: project.imageUrl
     }))
+
+    const [{
+        assigneeId,
+        status,
+        search,
+        dueDate,
+        projectId: ProjectIdFilter
+    }] = useTaskFilters()
 
 
     // FETCH ALL TASKS
@@ -200,7 +204,33 @@ export function TaskProvider({
     };
 
 
-    // FETCH MEMBERS ASSOCIATED WITH THE WORKSPACE
+    const fetchProjectAnalytics = async () => {
+
+        setIsFetchingAnalytics(true);
+
+        try {
+
+            const { data: analyticsData }: { data: ProjectAnalyticsResponseType } = await axios.get(`/api/workspaces/${workspaceId}/projects/${projectId}/analytics`);
+
+            if (analyticsData.success) {
+                setProjectAnalytics(analyticsData.data);
+            }
+
+        } catch (error) {
+
+            console.error("Error fetching project analytics:", error);
+
+            toast.add({
+                type: "error",
+                description: "Failed to fetch project analytics.",
+            });
+
+        } finally {
+            setIsFetchingAnalytics(false);
+        }
+
+    }
+
     useEffect(() => {
 
         const fetchData = async () => {
@@ -209,13 +239,7 @@ export function TaskProvider({
 
         fetchData();
 
-    }, [workspaceId]);
-
-
-    // FETCH TASKS BASED ON FILTERS
-    useEffect(() => {
-        fetchTasks()
-    }, [workspaceId, projectId, assigneeId, status, search, dueDate, ProjectIdFilter]);
+    }, []);
 
 
     return (
@@ -226,11 +250,13 @@ export function TaskProvider({
                 tasks,
                 loading,
 
-                members,
                 membersLoading,
+                fetchMembers,
+                members,
 
-                projects,
                 projectsLoading,
+                fetchProjects,
+                projects,
 
                 memberOptions,
                 projectOptions,
@@ -241,6 +267,10 @@ export function TaskProvider({
                 taskLoading,
                 fetchTaskDetails,
                 taskDetails,
+
+                isFetchingAnalytics,
+                fetchProjectAnalytics,
+                projectAnalytics,
 
             }}
 

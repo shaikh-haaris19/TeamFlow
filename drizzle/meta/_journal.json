@@ -71,6 +71,13 @@
       "when": 1798286953853,
       "tag": "0009_black_lockheed",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1798884165236,
+      "tag": "0010_great_millenium_guard",
+      "breakpoints": true
     }
   ]
 }

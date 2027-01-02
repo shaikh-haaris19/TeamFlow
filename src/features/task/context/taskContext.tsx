@@ -1,21 +1,27 @@
 "use client"
 
 import { createContext, useContext } from "react";
-import type { FetchTaskItemType } from "../types/fetchTasksApiResponseType";
-import type { Member } from "@/features/member/types/member";
+
 import { Project } from "@/features/project/types/project";
+import { ProjectAnalyticsResponseType } from "@/features/project/types/projectAnalyticsResponseType";
+
 import { Task } from "../types/task";
+import type { FetchTaskItemType } from "../types/fetchTasksApiResponseType";
+
+import type { Member } from "@/features/member/types/member";
 
 interface TaskContextType {
 
     tasks: FetchTaskItemType[];
     loading: boolean;
     
-    members: Member[]; 
     membersLoading: boolean;
+    fetchMembers: () => Promise<void>;
+    members: Member[]; 
     
-    projects: Project[]; 
     projectsLoading: boolean;
+    fetchProjects: () => Promise<void>;
+    projects: Project[]; 
     
     memberOptions: { id: string; name: string; userId: string }[];
     projectOptions: { projectId: string; name: string; imageUrl: string | undefined | null }[];
@@ -26,6 +32,10 @@ interface TaskContextType {
     taskLoading: boolean;
     fetchTaskDetails: (workspaceId: string, projectId: string, taskId: string) => Promise<void>;
     taskDetails: Task | null;
+
+    isFetchingAnalytics: boolean;
+    fetchProjectAnalytics: () => Promise<void>;
+    projectAnalytics: ProjectAnalyticsResponseType['data'] | null;
 
 }
 

@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect } from 'react';
 
 import { useTaskContext } from '../context/taskContext'
 
@@ -12,9 +15,16 @@ interface CreateTaskFormWrapperProps {
 
 const CreateTaskFormWrapper = ({ onCancel }: CreateTaskFormWrapperProps) => {
 
-    const { membersLoading, memberOptions, projectOptions } = useTaskContext()
+    const {
 
-    if (membersLoading) {
+        membersLoading,
+        projectsLoading,
+        memberOptions,
+        projectOptions
+
+    } = useTaskContext()
+
+    if (membersLoading || projectsLoading) {
         return (
             <Card className="w-full h-178 border-none shadow-none">
                 <CardContent className="flex items-center justify-center h-full">

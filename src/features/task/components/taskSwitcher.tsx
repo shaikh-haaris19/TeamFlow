@@ -2,16 +2,18 @@
 
 import { useCallback, useEffect } from "react";
 import { useQueryState } from 'nuqs'
+import useTaskFilters from "../hooks/use-task-filters";
+import { useCreateTaskModal } from "../hooks/use-create-task-modal"
+
 import { useTaskContext } from "../context/taskContext"
 
-import DataFilters from "./DataFilters"
-import { useCreateTaskModal } from "../hooks/use-create-task-modal"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Loader, PlusIcon } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 
+import DataFilters from "./DataFilters"
 import { DataTable } from "./DataTable"
 import { columns } from "./Columns"
 import DataKanban from "./DataKanban";
@@ -33,6 +35,14 @@ interface TaskSwitcherProps {
 const TaskSwitcher = ({ hideProjectFilter }: TaskSwitcherProps) => {
 
     const { tasks: TasksDetails, loading, fetchTasks } = useTaskContext()
+
+    const [{
+        assigneeId,
+        status,
+        search,
+        dueDate,
+        projectId: ProjectIdFilter
+    }] = useTaskFilters()
 
     const workspaceId = useWorkSpaceId();
     const projectId = useProjectId();
@@ -96,7 +106,7 @@ const TaskSwitcher = ({ hideProjectFilter }: TaskSwitcherProps) => {
 
     useEffect(() => {
         fetchTasks()
-    }, [])
+    }, [assigneeId, status, search, dueDate, ProjectIdFilter])
 
 
     return (

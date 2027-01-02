@@ -21,11 +21,15 @@ const CreateTaskFormWrapper = ({ onCancel, taskId }: CreateTaskFormWrapperProps)
     const workspaceId = useWorkSpaceId()
     const projectId = useProjectId()
 
-    const { memberOptions, fetchTaskDetails, taskLoading, taskDetails } = useTaskContext()
+    const { fetchMembers, memberOptions, fetchTaskDetails, taskLoading, taskDetails } = useTaskContext()
 
     useEffect(() => {
 
-        fetchTaskDetails(workspaceId, projectId, taskId)
+        const fetchData = async () => {
+            await Promise.all([fetchMembers(), fetchTaskDetails(workspaceId, projectId, taskId)]);
+        }
+
+        fetchData();
 
     }, [])
 

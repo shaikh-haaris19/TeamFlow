@@ -69,7 +69,7 @@ interface CreateTaskFormProps {
 
 const CreateTaskForm = ({ onCancel, memberOptions, projectOptions }: CreateTaskFormProps) => {
 
-    const { fetchTasks } = useTaskContext()
+    const { fetchTasks, fetchProjectAnalytics } = useTaskContext()
 
     const { closeModal } = useCreateTaskModal()
 
@@ -115,6 +115,7 @@ const CreateTaskForm = ({ onCancel, memberOptions, projectOptions }: CreateTaskF
                 form.reset();
                 closeModal();
                 await fetchTasks();
+                await fetchProjectAnalytics();
 
             }
 
